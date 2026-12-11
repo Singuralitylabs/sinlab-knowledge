@@ -1,6 +1,6 @@
 ---
 title: "Claude Sheets と Whiteboards"
-description: "2026 年 11 月にベータ公開された Claude Sheets（スプレッドシート）と Claude Whiteboards（ホワイトボード）を中心に、Claude の 7 つの成果物タイプの全体像、基本操作、勉強会運営とチーム開発のハンズオン、ChatGPT・Gemini・Excel・AWS Quick との違いを解説。"
+description: "2026 年 11 月にベータ公開された Claude Sheets（スプレッドシート）と Claude Whiteboards（ホワイトボード）を中心に、Claude の 7 つの成果物タイプの全体像、基本操作、体験会運営とチーム開発のハンズオン、ChatGPT・Gemini・Excel・AWS Quick との違いを解説。"
 order: 15
 type: lecture
 category: extension
@@ -24,13 +24,13 @@ status: published
 - Claude の 7 つの成果物タイプ（Sheets / Whiteboards / Data / Docs / Slides / Design / Motion）の役割
 - Claude Sheets の基本操作と、上限・未対応機能
 - Claude Whiteboards の基本操作と、他ツールへの引き継ぎ方
-- ハンズオン: 勉強会の参加管理表を Sheets で作る / チーム開発のふりかえりを Whiteboards でまとめる
+- ハンズオン: 体験会の参加管理表を Sheets で作る / チーム開発のふりかえりを Whiteboards でまとめる
 - ChatGPT・Gemini in Google スプレッドシート・Excel・AWS Quick との違い
 - 使いどころと注意点
 
 ## Claude の 7 つの成果物タイプ
 
-Claude の成果物は、会話の中で Claude が作り、人が同じ画面で直したりコメントしたりできる「共有できるページ」です。作った成果物は最初は自分だけが見られる状態で、必要に応じてチームに共有します。2026 年 12 月時点では、次の 7 タイプがあります。
+Claude の成果物は、会話の中で Claude が作り、人が同じ画面で直したりコメントしたりできる「共有できるページ」です。作った成果物は最初は自分だけが見られる状態で、必要に応じてチームに共有します。2026 年 12 月時点では、次の 7 タイプがあります。この 7 つは公式には「テンプレート」と呼ばれ、Claude の画面では **Artifacts** タブにまとまっています。テンプレートを使わずに Claude に作らせた自作ツールやミニアプリも、成果物の一種です。
 
 | タイプ | 何を作るか | 主な書き出し・連携 | 置き換えのイメージ |
 | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ Design については [Claude Design との連携](/themes/04-ai-driven-develop
 | --- | --- | --- |
 | インタラクティブコネクタ | 2026-11-10 | Adobe・Atlassian・Box・Notion などのアプリを会話の横に開き、そのまま操作したり Claude に変更を頼んだりできる |
 | Claude Meetings（ベータ） | 2026-11-12 | ビデオ会議に Claude を参加させ、話しながら Docs や Whiteboards を作れる。Google Meet・Team / Enterprise プランが対象 |
-| アプリとしてインストール（ベータ） | 2026-11-24 | デスクトップアプリ（Mac・Windows・Linux）で、自作の成果物を独立したウィンドウのアプリとしてインストールできる。Docs・Slides・Sheets などテンプレート型の成果物は対象外 |
+| アプリとしてインストール（ベータ） | 2026-11-24 | デスクトップアプリ（Mac・Windows・Linux）で、テンプレートを使わずに作った自作ツールなどを独立したウィンドウのアプリとしてインストールできる。Free を含む全プランが対象。Docs・Slides・Sheets などのテンプレートは対象外 |
 | Explore（ベータ） | 2026-12-09 | 共有された成果物を見つけたり、コピーして使ったりできるギャラリー。Team / Enterprise プランが対象 |
 
 ## Claude Sheets の基本
@@ -64,10 +64,10 @@ Claude Sheets は「Claude に組み込まれたスプレッドシート」で�
 | 項目 | 内容 |
 | --- | --- |
 | 表の機能 | 複数のタブ、タブをまたぐ数式（250 以上の関数）、条件付き書式、プルダウン、チェックボックス、グラフ、並べ替え・フィルタ、検索と置換 |
-| 作り方 | Claude に会話で頼む / CSV・Excel・Google スプレッドシートを取り込む / 空のシートから作る / 表を貼り付ける |
+| 作り方 | Claude に会話で頼む / Artifacts タブの Sheets タイルから作る / CSV・Excel・Google スプレッドシートを取り込む / 空のシートから作る / 表を貼り付ける |
 | Claude の編集 | Claude が変更したセルは枠で囲んで表示され、Undo カードで取り消せる（カードは数秒後か、自分がセルを編集すると消える） |
 | 共同編集 | 共有したメンバーと Claude が、同じセルを同時に編集できる |
-| 履歴 | 版履歴から以前の状態に戻せる |
+| 履歴 | 版履歴から以前の状態に戻せる（戻した版より後の編集は消える） |
 | 書き出し | .xlsx または CSV でダウンロード。「Send to」で Airtable・Asana・monday.com・Smartsheet に送れる |
 | 利用環境 | Web・デスクトップアプリ・iOS・Android |
 
@@ -102,7 +102,7 @@ Claude Whiteboards の整理は **ボードに書かれた内容だけ** をも�
 
 ## ハンズオン1: 体験会の参加管理表を Sheets で作る
 
-Web 技術体験会の申込者リストから、回ごとの参加人数と欠席率を集計する表を作ります。実在の個人情報は使わず、次の架空データで試してください。
+Web 技術体験会の出欠記録から、回ごとの参加人数と欠席率を集計する表を作ります。実在の個人情報は使わず、次の架空データで試してください。
 
 ```csv
 氏名,回,出欠
@@ -138,7 +138,7 @@ Web 技術体験会の申込者リストから、回ごとの参加人数と欠�
 名簿タブに「欠席回数」の列を追加して、欠席が2回以上の人の行を薄い赤で色付けしてください。
 ```
 
-5. Claude が変更したセルが枠で囲まれて表示されることを確認します。試しに Undo カードで取り消し、もう一度頼み直してみましょう。Undo カードは数秒で消えるので、間に合わなかった場合は版履歴から戻せます。
+5. Claude が変更したセルが枠で囲まれて表示されることを確認します。試しに Undo カードで取り消し、もう一度頼み直してみましょう。Undo カードは数秒で消えるので、間に合わなかった場合は版履歴から戻せます（戻した版より後の編集は消えるので注意しましょう）。
 6. 名簿の「上田 次郎」の第 3 回を「出席」に自分で書き換え、集計と色付けが自動で更新されることを確認します。
 7. 最後に .xlsx で書き出し、Excel や Google スプレッドシートで開けることを確認します。
 
@@ -146,10 +146,10 @@ Web 技術体験会の申込者リストから、回ごとの参加人数と欠�
 
 | 確認すること | 期待する結果 |
 | --- | --- |
-| 集計が数式になっているか | 名簿を直すと集計も変わる |
+| 集計が数式になっているか | 申込数は第 1〜3 回で 3・4・4 人、欠席率は約 33%・25%・50%。手順 6 の後は第 3 回が 25% に変わる |
 | 条件付き書式 | 欠席 2 回以上の行が色付けされる（手順 4 の時点では青木さん・上田さん、手順 6 の後は青木さんのみ） |
 | Claude の変更の見え方 | 変更箇所が枠で表示され、Undo できる |
-| 書き出し | .xlsx でも数式とグラフが残る |
+| 書き出し | Excel や Google スプレッドシートで開ける。数式やグラフがどこまで引き継がれるかも確認する（ベータのため挙動が変わる可能性あり） |
 
 > [!TIP]
 > 運営メンバーとシートを共有すると、受付担当が出欠を入力しながら、別のメンバーが Claude に集計方法の変更を頼む、という分担ができます。
@@ -185,7 +185,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 | **Claude Sheets / Whiteboards** | 2026-11-10（ベータ） | Claude の中 | 表とホワイトボードを人と Claude が同時に編集。有料プランのみ |
 | **ChatGPT の Space・Pages・Slides** | 2026-09 | ChatGPT の中 | 人とエージェントの共有ワークスペース、共同編集できる文書とスライド。独立した表計算製品は未発表（Excel 用のアドインは提供） |
 | **ChatGPT Work** | 2026-07 | ChatGPT の中 | 接続したアプリの情報から文書・表・スライドを作り、定期的なタスクも実行 |
-| **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。2026 年 4 月時点で米国・英語のみ |
+| **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。公開時は英語のみで、2026 年 6 月に日本語を含む 28 言語へ拡大 |
 | **Excel のエージェントモード** | 2025-12（Web 版） | Excel の中 | Copilot がブックを直接作成・編集。Copilot を使える Microsoft 365 サブスクリプション（Premium や法人向け Copilot など）が必要 |
 | **AWS Quick（Quick Docs / Sheets / Slides）** | 2026-11-30 発表 | AWS の AI ワークスペースの中 | 人と AI エージェントが同じファイルを編集し、エージェントの編集は変更履歴付きで残る。Quick Docs は 2026 年 12 月、Quick Sheets・Slides は 2027 年 1 月にプレビュー開始予定 |
 
@@ -194,18 +194,18 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 | 軸 | 考え方 |
 | --- | --- |
 | どこで作業するか | 普段 Claude で作業しているなら Claude Sheets。Excel や Google スプレッドシートが仕事の中心なら、そのアプリの AI 機能が自然 |
-| 人と AI が同時に編集できるか | Claude Sheets / Whiteboards と AWS Quick は、人と AI が同じファイルを編集する前提で作られている |
-| 無料で試せるか | Claude Sheets / Whiteboards は有料プランのみ。勉強会で扱う場合は、参加者のプランを事前に確認する |
+| 人と AI が同時に編集できるか | Claude、ChatGPT（Space・Pages）、AWS Quick は、人と AI が同じファイルを編集する前提で作られている |
+| 費用・プラン | Claude Sheets / Whiteboards は有料プランのみ、Excel は Copilot を使える Microsoft 365、Gemini は対象の Google Workspace / Google AI プランが必要。体験会などで扱う場合は、参加者のプランを事前に確認する |
 
-なお、ホワイトボードまで含めて AI と共同編集できるサービスは、2026 年 12 月時点では Claude Whiteboards が代表的です。
+なお、今回比較した AI チャット系のサービスの中で、共有ホワイトボードまで備えるのは 2026 年 12 月時点では Claude だけです（Miro や FigJam など専用のホワイトボードツールにも AI 機能はあります）。
 
 ## 使いどころと注意点
 
 | 場面 | おすすめ |
 | --- | --- |
-| 勉強会の名簿、タスク一覧、簡単な集計 | Claude Sheets |
+| 体験会の名簿、タスク一覧、簡単な集計 | Claude Sheets |
 | ブレインストーミング、ふりかえり、アイデア整理 | Claude Whiteboards |
-| ピボットテーブルやマクロが必要な表、Excel のまま扱う必要があるファイル | Excel（必要なら Claude for Excel） |
+| マクロ・VBA・Power Query など Excel 固有の機能が必要な表、Excel のまま扱う必要があるファイル | Excel（必要なら Claude for Excel） |
 | 社内データベースの数値を継続的に見る | Claude Data |
 
 > [!WARNING]
@@ -220,7 +220,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - **Claude Sheets** は数式・条件付き書式・グラフを備えた共有表。Claude の変更は枠で表示され、Undo と版履歴で戻せる。.xlsx / CSV で書き出せる
 - **Claude Whiteboards** はアイデアの整理やまとめ直しを Claude に任せられる共有ボード。Docs やスライドに変換して記録に残せる
 - 他社は「AI チャットの中に作業場所を作る」（ChatGPT・AWS Quick）と「既存アプリに AI を入れる」（Gemini・Excel）に分かれる
-- 有料プランのみ・ベータ版である点に注意し、ピボットやマクロが必要な表は Excel に任せる
+- 有料プランのみ・ベータ版である点に注意し、マクロなど Excel 固有の機能が必要な表は Excel に任せる
 
 ## 関連ページ
 
@@ -242,6 +242,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - [ChatGPT for your most ambitious work (OpenAI)](https://openai.com/index/chatgpt-for-your-most-ambitious-work)
 - [ChatGPT for Excel (OpenAI)](https://openai.com/index/chatgpt-for-excel/)
 - [OpenAI takes on Microsoft with ChatGPT's own office suite (TechCrunch)](https://techcrunch.com/2026/09/29/openai-takes-on-microsoft-with-the-launch-of-what-feels-a-whole-lot-like-chatgpts-own-office-suite/)
+- [Expanded language support for Gemini in Sheets (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)
 - [Build and edit complex spreadsheets with Gemini in Google Sheets (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html)
 - [Agent Mode in Excel is now generally available on Excel for web (Microsoft)](https://techcommunity.microsoft.com/blog/excelblog/agent-mode-in-excel-is-now-generally-available-on-excel-for-web/4476092)
 - [AWS Quick: AI for work (About Amazon)](https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work)
