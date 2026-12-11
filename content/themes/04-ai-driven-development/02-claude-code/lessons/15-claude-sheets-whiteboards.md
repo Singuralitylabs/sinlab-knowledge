@@ -30,7 +30,7 @@ status: published
 
 ## Claude の 7 つの成果物タイプ
 
-Claude の成果物は、会話の中で Claude が作り、人が同じ画面で直したりコメントしたりできる「共有できるページ」です。作った成果物は最初は自分だけが見られる状態で、必要に応じてチームに共有します。2026 年 12 月時点では、次の 7 タイプがあります。この 7 つは公式には「テンプレート」と呼ばれ、Claude の画面では **Artifacts** タブにまとまっています。テンプレートを使わずに Claude に作らせた自作ツールやミニアプリも、成果物の一種です。
+Claude の成果物（Artifact）は、会話の中で Claude が作り、人が同じ画面で直したりコメントしたりできる「共有できるページ」です。作った成果物は最初は自分だけが見られる状態で、必要に応じてチームに共有します。2026 年 12 月時点では、次の 7 タイプがあります。この 7 つは公式には「テンプレート」と呼ばれ、Claude の画面では **Artifacts** タブにまとまっています（新しい画面デザインでは「Library」→「New」から作ります）。テンプレートを使わずに Claude に作らせた自作ツールやミニアプリも、成果物の一種です。
 
 | タイプ | 何を作るか | 主な書き出し・連携 | 置き換えのイメージ |
 | --- | --- | --- | --- |
@@ -183,11 +183,11 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 | サービス | 公開時期 | 作業する場所 | 特徴 |
 | --- | --- | --- | --- |
 | **Claude Sheets / Whiteboards** | 2026-11-10（ベータ） | Claude の中 | 表とホワイトボードを人と Claude が同時に編集。有料プランのみ |
-| **ChatGPT の Space・Pages・Slides** | 2026-09 | ChatGPT の中 | 人とエージェントの共有ワークスペース、共同編集できる文書とスライド。独立した表計算製品は未発表（Excel・Google スプレッドシート用のアドインは提供） |
+| **ChatGPT の Space・Pages・Slides** | 2026-09 発表 | ChatGPT の中 | 人とエージェントの共有ワークスペース、共同編集できる文書とスライド。独立した表計算製品は未発表（Excel・Google スプレッドシート用のアドインは提供） |
 | **ChatGPT Work** | 2026-07 | ChatGPT の中 | 接続したアプリの情報から文書・表・スライドを作り、定期的なタスクも実行 |
-| **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。公開時は英語のみで、2026 年 6 月に日本語を含む 28 言語へ拡大 |
-| **Excel のエージェントモード** | 2025-12（Web 版） | Excel の中 | Copilot がブックを直接作成・編集。Copilot を使える Microsoft 365 サブスクリプション（Premium や法人向け Copilot など）が必要 |
-| **AWS Quick（Quick Docs / Sheets / Slides）** | 2026-11-30 発表 | AWS の AI ワークスペースの中 | 人と AI エージェントが同じファイルを編集し、エージェントの編集は変更履歴付きで残る。Quick Docs は 2026 年 12 月、Quick Sheets・Slides は 2027 年 1 月にプレビュー開始予定 |
+| **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。公開時は英語のみで、2026 年 6 月に日本語を含む 28 言語が追加 |
+| **Copilot in Excel（旧称エージェントモード）** | 2025-12（Web 版で一般提供） | Excel の中 | 編集モードで Copilot がブックを直接作成・編集。現在は Windows・Mac・Web で利用できる。Copilot を使える Microsoft 365 サブスクリプション（Premium や法人向け Copilot など）が必要 |
+| **AWS Quick（Quick Docs / Sheets / Slides）** | 2026-11-30 発表 | AWS の AI ワークスペースの中 | 人と AI エージェントが同じファイルを編集し、エージェントの編集は提案（変更の追跡付き）として表示され、人が確認して反映できる。Quick Docs は 2026 年 12 月、Quick Sheets・Slides は 2027 年 1 月にプレビュー開始予定 |
 
 選ぶときは、次の 3 つの軸で考えると分かりやすくなります。
 
@@ -211,7 +211,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 > [!WARNING]
 > - **ベータ版** のため、機能や上限が予告なく変わることがあります。大切なデータは .xlsx などで書き出して手元にも残しておきましょう。
 > - 使用量は契約プランの利用上限に数えられます。
-> - HIPAA 対応の構成では使えず、ゼロデータ保持（ZDR）の組織でも、作った Sheets や Whiteboards は ZDR の対象外です。業務データを扱う場合は組織のルールを確認してください。
+> - HIPAA 対応の構成の組織では使えません。ゼロデータ保持（ZDR）の組織ではチャットと Cowork で使えますが、作った Sheets や Whiteboards は ZDR の対象外です。業務データを扱う場合は組織のルールを確認してください。
 > - Team プランでは最初から有効ですが、Enterprise プランでは管理者が有効にするまで使えません。
 
 ## まとめ
@@ -242,7 +242,8 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - [ChatGPT for your most ambitious work (OpenAI)](https://openai.com/index/chatgpt-for-your-most-ambitious-work)
 - [ChatGPT for Excel (OpenAI)](https://openai.com/index/chatgpt-for-excel/)
 - [OpenAI takes on Microsoft with ChatGPT's own office suite (TechCrunch)](https://techcrunch.com/2026/09/29/openai-takes-on-microsoft-with-the-launch-of-what-feels-a-whole-lot-like-chatgpts-own-office-suite/)
-- [Expanded language support for Gemini in Sheets (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)
+- [Expanded language support for building and editing spreadsheets with Gemini (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/06/expanded-language-support-for-gemini-in-sheets.html)
 - [Build and edit complex spreadsheets with Gemini in Google Sheets (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html)
+- [Frequently asked questions about Copilot in Excel (Microsoft Support)](https://support.microsoft.com/en-us/excel/frequently-asked-questions-about-copilot-in-excel)
 - [Agent Mode in Excel is now generally available on Excel for web (Microsoft)](https://techcommunity.microsoft.com/blog/excelblog/agent-mode-in-excel-is-now-generally-available-on-excel-for-web/4476092)
 - [AWS Quick: AI for work (About Amazon)](https://www.aboutamazon.com/news/aws/aws-quick-ai-for-work)
