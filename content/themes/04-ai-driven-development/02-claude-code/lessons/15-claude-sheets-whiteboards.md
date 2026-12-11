@@ -53,7 +53,7 @@ Design については [Claude Design との連携](/themes/04-ai-driven-develop
 | インタラクティブコネクタ | 2026-11-10 | Adobe・Atlassian・Box・Notion などのアプリを会話の横に開き、そのまま操作したり Claude に変更を頼んだりできる |
 | Claude Meetings（ベータ） | 2026-11-12 | ビデオ会議に Claude を参加させ、話しながら Docs や Whiteboards を作れる。Google Meet・Team / Enterprise プランが対象 |
 | アプリとしてインストール（ベータ） | 2026-11-24 | デスクトップアプリ（Mac・Windows・Linux）で、テンプレートを使わずに作った自作ツールなどを独立したウィンドウのアプリとしてインストールできる。Free を含む全プランが対象。Docs・Slides・Sheets などのテンプレートは対象外 |
-| Explore（ベータ） | 2026-12-09 | 共有された成果物を見つけたり、コピーして使ったりできるギャラリー。Team / Enterprise プランが対象 |
+| Explore（ベータ） | 2026-12-09 | 成果物を見つけたり、コピーして使ったりできるギャラリー。公開ギャラリーは誰でも閲覧できる（EU・英国を除く）。組織内で共有された成果物を探せるのは Team / Enterprise プラン |
 
 ## Claude Sheets の基本
 
@@ -183,7 +183,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 | サービス | 公開時期 | 作業する場所 | 特徴 |
 | --- | --- | --- | --- |
 | **Claude Sheets / Whiteboards** | 2026-11-10（ベータ） | Claude の中 | 表とホワイトボードを人と Claude が同時に編集。有料プランのみ |
-| **ChatGPT の Space・Pages・Slides** | 2026-09 | ChatGPT の中 | 人とエージェントの共有ワークスペース、共同編集できる文書とスライド。独立した表計算製品は未発表（Excel 用のアドインは提供） |
+| **ChatGPT の Space・Pages・Slides** | 2026-09 | ChatGPT の中 | 人とエージェントの共有ワークスペース、共同編集できる文書とスライド。独立した表計算製品は未発表（Excel・Google スプレッドシート用のアドインは提供） |
 | **ChatGPT Work** | 2026-07 | ChatGPT の中 | 接続したアプリの情報から文書・表・スライドを作り、定期的なタスクも実行 |
 | **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。公開時は英語のみで、2026 年 6 月に日本語を含む 28 言語へ拡大 |
 | **Excel のエージェントモード** | 2025-12（Web 版） | Excel の中 | Copilot がブックを直接作成・編集。Copilot を使える Microsoft 365 サブスクリプション（Premium や法人向け Copilot など）が必要 |
@@ -227,7 +227,6 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - [Claude Design との連携](/themes/04-ai-driven-development/02-claude-code/claude-design) — 7 タイプの 1 つ、Design の使い方と Claude Code への引き継ぎ
 - [Claude Cowork](/themes/04-ai-driven-development/02-claude-code/cowork) — 資料作成などの知識労働を Claude に任せる仕組み
 - [Claude Code Projects](/themes/04-ai-driven-development/02-claude-code/projects) — 複数の作業を並列で進める仕組み
-- [スプレッドシート操作の基本とバッチ処理（GAS）](/themes/06-google-apps-script/03-spreadsheet/spreadsheet-basics) — Google スプレッドシートをプログラムで操作する方法
 
 ## 参考リソース
 
@@ -239,6 +238,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - [Introducing Claude Meetings (Anthropic)](https://claude.com/blog/claude-meetings)
 - [Install an artifact as an app (Claude Help Center)](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)
 - [Explore is now in beta (Anthropic)](https://claude.com/changelog/explore-is-now-in-beta)
+- [DevDay 2026 Recap (OpenAI)](https://openai.com/index/devday-2026-recap/)
 - [ChatGPT for your most ambitious work (OpenAI)](https://openai.com/index/chatgpt-for-your-most-ambitious-work)
 - [ChatGPT for Excel (OpenAI)](https://openai.com/index/chatgpt-for-excel/)
 - [OpenAI takes on Microsoft with ChatGPT's own office suite (TechCrunch)](https://techcrunch.com/2026/09/29/openai-takes-on-microsoft-with-the-launch-of-what-feels-a-whole-lot-like-chatgpts-own-office-suite/)
