@@ -187,7 +187,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 | **ChatGPT Work** | 2026-07 | ChatGPT の中 | 接続したアプリの情報から文書・表・スライドを作り、定期的なタスクも実行 |
 | **Gemini in Google スプレッドシート** | 2026-04 | Google スプレッドシートの中 | 1 つの指示で表全体（ピボット・数式・グラフ）を作成。2026 年 4 月時点で米国・英語のみ |
 | **Excel のエージェントモード** | 2025-12（Web 版） | Excel の中 | Copilot がブックを直接作成・編集。Copilot を使える Microsoft 365 サブスクリプション（Premium や法人向け Copilot など）が必要 |
-| **AWS Quick（Quick Docs / Sheets / Slides）** | 2026-11-30 発表 | AWS の AI ワークスペースの中 | 人と AI エージェントが同じファイルを編集し、エージェントの変更は提案として表示。Quick Docs は 2026 年 12 月、Quick Sheets・Slides は 2027 年 1 月にプレビュー開始予定 |
+| **AWS Quick（Quick Docs / Sheets / Slides）** | 2026-11-30 発表 | AWS の AI ワークスペースの中 | 人と AI エージェントが同じファイルを編集し、エージェントの編集は変更履歴付きで残る。Quick Docs は 2026 年 12 月、Quick Sheets・Slides は 2027 年 1 月にプレビュー開始予定 |
 
 選ぶときは、次の 3 つの軸で考えると分かりやすくなります。
 
@@ -240,6 +240,7 @@ AI が表や文書を作る機能は各社から出ていますが、「AI チ�
 - [Install an artifact as an app (Claude Help Center)](https://support.claude.com/en/articles/18516354-install-an-artifact-as-an-app)
 - [Explore is now in beta (Anthropic)](https://claude.com/changelog/explore-is-now-in-beta)
 - [ChatGPT for your most ambitious work (OpenAI)](https://openai.com/index/chatgpt-for-your-most-ambitious-work)
+- [ChatGPT for Excel (OpenAI)](https://openai.com/index/chatgpt-for-excel/)
 - [OpenAI takes on Microsoft with ChatGPT's own office suite (TechCrunch)](https://techcrunch.com/2026/09/29/openai-takes-on-microsoft-with-the-launch-of-what-feels-a-whole-lot-like-chatgpts-own-office-suite/)
 - [Build and edit complex spreadsheets with Gemini in Google Sheets (Google Workspace Updates)](https://workspaceupdates.googleblog.com/2026/04/build-and-edit-complex-spreadsheets-with-Gemini-in-Google-Sheets.html)
 - [Agent Mode in Excel is now generally available on Excel for web (Microsoft)](https://techcommunity.microsoft.com/blog/excelblog/agent-mode-in-excel-is-now-generally-available-on-excel-for-web/4476092)
