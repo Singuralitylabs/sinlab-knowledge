@@ -50,7 +50,7 @@ claude
 > [!TIP]
 > ほかのインストール方法もあります。
 >
-> - **Homebrew**：`brew install --cask claude-code`（安定版。通常は最新から 1 週間ほど遅れ、大きな不具合のあったリリースは飛ばす）か、`brew install --cask claude-code@latest`（最新版をすぐ受け取る）。どちらも自動更新されないので、`brew upgrade` で更新します。
+> - **Homebrew**：`brew install --cask claude-code`（安定版。通常は最新から 1 週間ほど遅れ、大きな不具合のあったリリースは飛ばす）か、`brew install --cask claude-code@latest`（最新版をすぐ受け取る）。どちらも自動更新されないので、`brew upgrade claude-code`（または `brew upgrade claude-code@latest`）で更新します。
 > - **WinGet**：`winget install Anthropic.ClaudeCode`。自動更新されないので、定期的に `winget upgrade Anthropic.ClaudeCode` を実行します。
 > - **Linux のパッケージマネージャ**：Debian / Fedora / RHEL / Alpine では、公式の署名付きリポジトリを登録して `apt` / `dnf` / `apk` で入れられます。更新は通常のシステム更新（`apt upgrade` など）で行います。手順は[公式ドキュメント](https://code.claude.com/docs/en/setup#install-with-linux-package-managers)を参照してください。
 > - **npm**：`npm install -g @anthropic-ai/claude-code`（**Node.js 22 以上**が必要）。公式ドキュメントでは Advanced installation options に分類されています。
