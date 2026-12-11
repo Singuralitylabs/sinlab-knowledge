@@ -17,7 +17,7 @@ Claude Code で複数の作業を同時に進めようとすると、段取り�
 **Projects** は、この取りまとめを Claude に渡す機能です。**プロジェクトは 1 本の継続する会話** で、そこに仕事を投げると、Claude が **コーディネーター**（取りまとめ役）としてタスクごとに **スレッド** を起動し、進み具合を追跡します。各スレッドは原則として独立したクラウドセッションとして並列に動き、パソコンを閉じても作業を続けます。リポジトリ・指示・メモリは全スレッドで共有されるため、一度伝えたルールはこれから起動する新しいスレッドすべてに届きます。
 
 > [!NOTE]
-> 本記事の内容は **2026 年 10 月時点** のものです。Projects は 2026 年 9 月 17 日に公開された **パブリックベータ** で、**Pro / Max プラン** のアカウントから **段階的にロールアウト** されています。最初の対象はクラウドセッションを使ったことがあり、claude.ai の chat や Cowork に既存のプロジェクトを持たないアカウントで、Team / Enterprise プランは未対応です。スレッドは通常クラウドで動きますが、手元のマシンが必要なタスクは Remote Control を使って自分のパソコンで実行することもできます（[スレッドを自分のパソコンで動かす](/themes/04-ai-driven-development/02-claude-code/projects#スレッドを自分のパソコンで動かす)）。[claude.ai/code](https://claude.ai/code) やデスクトップアプリの Code タブのサイドバーに **Projects** が表示されない場合は、まだ自分のアカウントに届いていません。[ウェイトリスト](https://claude.com/form/projects)に登録できます。UI の名称や上限値は今後変わる可能性があるため、利用時は[公式ドキュメント](https://code.claude.com/docs/en/claude-projects)も確認してください。
+> 本記事の内容は **2026 年 10 月時点** のものです（利用できるプランと表示場所は 2026 年 12 月に更新）。Projects は 2026 年 9 月 17 日に公開された **パブリックベータ** で、現在は **Pro / Max / Ultra / Team / Enterprise プラン** で利用できます。スレッドは通常クラウドで動きますが、手元のマシンが必要なタスクは Remote Control を使って自分のパソコンで実行することもできます（[スレッドを自分のパソコンで動かす](/themes/04-ai-driven-development/02-claude-code/projects#スレッドを自分のパソコンで動かす)）。[claude.ai/code](https://claude.ai/code) やデスクトップアプリの Code タブのサイドバーに **Projects** が見当たらない場合は、まずサイドバーの **More** メニューの中を確認してください。それでも表示されない場合、Pro / Max / Ultra は段階的にロールアウト中のため、[ウェイトリスト](https://claude.com/form/projects)に登録できます。Team / Enterprise では、組織のオーナーに Projects を有効にしてもらう必要があります（Enterprise は **Lite** 以外の席種が必要）。UI の名称や上限値は今後変わる可能性があるため、利用時は[公式ドキュメント](https://code.claude.com/docs/en/claude-projects)も確認してください。
 
 ## このページで学べること
 
@@ -43,7 +43,7 @@ Projects のスレッドは、原則として **クラウドセッション** �
 | 開始できる場所 | ターミナル / IDE / デスクトップアプリ（**Local**） | Web（[claude.ai/code](https://claude.ai/code)）/ デスクトップアプリ（**Cloud**）/ モバイルアプリの **Code** タブ / `claude --cloud "タスク"` |
 | 確認・操作 | そのマシンから | どの端末からでも（スマートフォン含む） |
 
-クラウドセッション自体は Pro / Max / Team プランと、Enterprise の一部の席種で使えます。ターミナルから新しいクラウドセッションを作る `--cloud` や、クラウドの作業を手元に引き取る `--teleport` については、[高度な機能: CLI / Web / Desktop をまたいだ移動](/themes/04-ai-driven-development/02-claude-code/advanced#cli--web--desktop-をまたいだ移動)を参照してください。
+クラウドセッション自体は Pro / Max / Ultra / Team プランと、Claude Code を含む席種の Enterprise ユーザーが使えます。ターミナルから新しいクラウドセッションを作る `--cloud` や、クラウドの作業を手元に引き取る `--teleport` については、[高度な機能: CLI / Web / Desktop をまたいだ移動](/themes/04-ai-driven-development/02-claude-code/advanced#cli--web--desktop-をまたいだ移動)を参照してください。
 
 ## Projects の全体像
 
