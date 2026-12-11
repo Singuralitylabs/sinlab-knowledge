@@ -18,7 +18,7 @@ Claude Code を初めて使う人向けに、インストールから初回起�
 - macOS 13+ / Linux（Ubuntu 20.04+・Debian 10+・Alpine Linux 3.19+）/ Windows 10 1809+ または Windows Server 2019+（ネイティブまたは WSL2）
 - 4 GB 以上の RAM（x64 または ARM64 プロセッサ）、インターネット接続
 - シェル：Bash・Zsh・PowerShell・CMD のいずれか
-- [Anthropic のサービス提供国](https://www.anthropic.com/supported-countries)からの利用
+- [Anthropic のサービス提供地域](https://www.anthropic.com/legal/supported-regions)からの利用
 - Claude の有料プラン、または Console（API）アカウント（無料プランでは利用できません）
 
 > [!NOTE]
@@ -48,7 +48,14 @@ claude
 ```
 
 > [!TIP]
-> npm で入れたい場合は `npm install -g @anthropic-ai/claude-code` を使います（**Node.js 22 以上**が必要）。公式ドキュメントでは Advanced installation options に分類されています。Homebrew（`brew install --cask claude-code`）や WinGet も利用できます。
+> ほかのインストール方法もあります。
+>
+> - **Homebrew**：`brew install --cask claude-code`（安定版。通常は最新から 1 週間ほど遅れ、大きな不具合のあったリリースは飛ばす）か、`brew install --cask claude-code@latest`（最新版をすぐ受け取る）。どちらも自動更新されないので、`brew upgrade claude-code`（または `brew upgrade claude-code@latest`）で更新します。
+> - **WinGet**：`winget install Anthropic.ClaudeCode`。自動更新されないので、定期的に `winget upgrade Anthropic.ClaudeCode` を実行します。
+> - **Linux のパッケージマネージャ**：Debian / Fedora / RHEL / Alpine では、公式の署名付きリポジトリを登録して `apt` / `dnf` / `apk` で入れられます。更新は通常のシステム更新（`apt upgrade` など）で行います。手順は[公式ドキュメント](https://code.claude.com/docs/en/setup#install-with-linux-package-managers)を参照してください。
+> - **npm**：`npm install -g @anthropic-ai/claude-code`（**Node.js 22 以上**が必要）。公式ドキュメントでは Advanced installation options に分類されています。
+>
+> ターミナルを使わずに始めたい場合は、[デスクトップアプリ](https://code.claude.com/docs/en/desktop-quickstart)（macOS / Windows / Linux）でも Claude Code を使えます。
 
 ## セットアップの流れ
 

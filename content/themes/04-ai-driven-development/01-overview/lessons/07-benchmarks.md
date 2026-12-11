@@ -77,7 +77,7 @@ status: published
 | 目的（やりたいこと） | 基準にする主指標（補助指標） | 参照サイト | 検証のポイント |
 | --- | --- | --- | --- |
 | コーディング・実装支援 | SWE-bench Verified（LiveCodeBench / Aider Polyglot / Terminal-Bench） | [SWE-bench 公式](https://www.swebench.com/) / [Artificial Analysis](https://artificialanalysis.ai/) | 実在の GitHub issue を解けるか。自分の言語・スタックに近いか |
-| 自律エージェント（ツール使用） | τ²-bench（GAIA） | [GAIA 公式](https://huggingface.co/spaces/gaia-benchmark/leaderboard) / [Artificial Analysis](https://artificialanalysis.ai/) | 複数ステップのタスク完遂率・ツール呼び出しの正確さ |
+| 自律エージェント（ツール使用） | τ-bench（GAIA） | [τ-bench 公式](https://taubench.com/) / [GAIA 公式](https://huggingface.co/spaces/gaia-benchmark/leaderboard) / [Artificial Analysis](https://artificialanalysis.ai/) | 複数ステップのタスク完遂率・ツール呼び出しの正確さ。τ-bench は τ²-bench → τ³-bench → τ-bench 2.0 と版を重ねており、**版が違うスコアは比べられない** |
 | 難しい知識・推論 | GPQA Diamond（HLE / ARC-AGI-2） | [Artificial Analysis](https://artificialanalysis.ai/) / [Epoch AI](https://epoch.ai/)（GPQA Diamond）。[ARC-AGI](https://arcprize.org/) は公式 | 飽和した MMLU ではなく難問指標で差を見る |
 | 数学・論理 | AIME（FrontierMath） | [Artificial Analysis](https://artificialanalysis.ai/) / [Epoch AI](https://epoch.ai/) | 段階的推論。多数決（cons@k）など測定条件に注意 |
 | 長文脈の正確さ | RULER（Needle-in-a-Haystack） | 各社の公式レポート（[RULER](https://github.com/NVIDIA/RULER) は評価コード・手法） | 宣伝の最大トークン数でなく「実効的に拾える精度」を見る。中央集権的な順位表はない |
@@ -110,7 +110,7 @@ status: published
 ![ベンチマークのライフサイクル：旧指標は飽和し、新しい難問指標へ主役が移る](/content-assets/04-ai-driven-development/01-overview/images/benchmarks/benchmark-lifecycle.svg)
 
 > [!NOTE]
-> 「動く」には 2 つの速さがあります。**モデルの順位は数週間〜数ヶ月** で入れ替わる一方、**ベンチマーク自体の交代は 1〜数年** とずっと遅い（新指標は作問・検証・普及に時間がかかるため。例: τ²-bench → τ³-bench）。だから特定の指標を覚えるより、**「今どれが飽和していないか」を見る目** を持つことが大事です。
+> 「動く」には 2 つの速さがあります。**モデルの順位は数週間〜数ヶ月** で入れ替わる一方、**ベンチマーク自体の交代は 1〜数年** とずっと遅い（新指標は作問・検証・普及に時間がかかるため）。ただし、同じ名前のベンチマークでも中身は改訂されます。たとえば τ-bench は τ²-bench → τ³-bench → τ-bench 2.0 と版を重ね、2.0 のスコアは 1.x 系のリーダーボードとは比較できないと公式が明記しています。**数字を比べる前に、版と測定条件がそろっているかを確認する** のが基本です。だから特定の指標を覚えるより、**「今どれが飽和していないか」を見る目** を持つことが大事です。
 
 ## 参照サイトの特徴と裏取り
 

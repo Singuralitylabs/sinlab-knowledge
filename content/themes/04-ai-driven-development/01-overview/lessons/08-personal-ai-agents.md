@@ -266,7 +266,7 @@ AI 専用のコンピュータで動くため、依頼したら PC を閉じて�
 - [Grok Bot: Approvals, security, and privacy（SpaceXAI Docs）](https://docs.x.ai/grok-bot/approvals-security-and-privacy)
 - [Grok Bot is now available on more plans（SpaceXAI）](https://x.ai/news/grok-bot-more-plans)
 - [Introducing dots（OpenAI）](https://openai.com/index/introducing-dots/)
-- [Introducing Microsoft Scout, your always-on personal agent（Microsoft。現在は Autopilot に改称）](https://microsoft.com/en-us/microsoft-365/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent)
+- [Introducing Microsoft Scout, your always-on personal agent（Microsoft。現在は Autopilot に改称）](https://www.microsoft.com/en-us/copilot/blog/2026/06/02/introducing-microsoft-scout-your-always-on-personal-agent/)
 - [Google「Gemini Spark」日本語で展開開始（Impress Watch）](https://www.watch.impress.co.jp/docs/news/2125584.html)
 - [Gemini アプリのタスクについて（Gemini アプリ ヘルプ）](https://support.google.com/gemini/answer/17094507)
 - [Introducing the new Copilot with Home, Code, and Autopilot（Microsoft）](https://blogs.microsoft.com/blog/2026/09/25/introducing-the-new-copilot-with-home-code-and-autopilot/)

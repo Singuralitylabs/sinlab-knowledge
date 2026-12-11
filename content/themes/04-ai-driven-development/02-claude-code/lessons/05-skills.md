@@ -318,4 +318,4 @@ $ARGUMENTS を徹底調査してください：
 
 - [Skills（公式ドキュメント）](https://code.claude.com/docs/en/skills)
 - [Commands & bundled skills](https://code.claude.com/docs/en/commands)
-- [Plugins（Skills の配布）](https://code.claude.com/docs/en/plugins)
+- [Plugins（Skills の配布）](https://code.claude.com/docs/en/plugins/overview)
