@@ -32,6 +32,8 @@ status: published
 
 Claude の成果物（Artifact）は、会話の中で Claude が作り、人が同じ画面で直したりコメントしたりできる「共有できるページ」です。作った成果物は最初は自分だけが見られる状態で、必要に応じてチームに共有します。2026 年 12 月時点では、次の 7 タイプがあります。この 7 つは公式には「テンプレート」と呼ばれ、Claude の画面では **Artifacts** タブにまとまっています（新しい画面デザインでは「Library」→「New」から作ります）。テンプレートを使わずに Claude に作らせた自作ツールやミニアプリも、成果物の一種です。
 
+![Claude の 7 つの成果物タイプ。数式付きの共有表 Sheets（ベータ・有料プラン）、アイデアを並べて整理する共有ボード Whiteboards（ベータ・有料プラン）、データにつないだダッシュボード Data（正式版・有料プラン、旧 Dashboards）、共同編集ドキュメント Docs、プレゼン資料 Slides、Web 画面やバナーのデザイン Design（いずれも Free を含む全プラン）、解説用のアニメーション動画 Motion（ベータ・Team / Enterprise）。それぞれの書き出し形式と置き換えのイメージを添えている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/seven-artifact-types.png)
+
 | タイプ | 何を作るか | 主な書き出し・連携 | 置き換えのイメージ |
 | --- | --- | --- | --- |
 | **Sheets** | 数式付きの共有表 | .xlsx / CSV、Airtable・Asana・monday.com・Smartsheet へ送信 | Excel・Google スプレッドシート |
@@ -101,6 +103,8 @@ Claude Whiteboards は、話す・打ち込む・手描きするといった方�
 Claude Whiteboards の整理は **ボードに書かれた内容だけ** をもとに行われます。接続しているアプリ（メールやカレンダーなど）の情報は参照しないため、必要な情報はボードに書き出しておきます。
 
 ## ハンズオン1: 体験会の参加管理表を Sheets で作る
+
+![ハンズオン1の流れ。1 CSV から表を作ってもらう、2 欠席 2 回以上を色付け（青木さん・上田さんの行）、3 変更の枠表示と Undo を試す、4 上田さんの第 3 回を自分で出席に書き換え（色付けは青木さんだけ、第 3 回の欠席率は 50% から 25% に）、5 .xlsx でダウンロードして手元のアプリで開く](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/handson-sheets-flow.png)
 
 Web 技術体験会の出欠記録から、回ごとの参加人数と欠席率を集計する表を作ります。実在の個人情報は使わず、次の架空データで試してください。
 
@@ -179,6 +183,8 @@ Web 技術体験会の出欠記録から、回ごとの参加人数と欠席率�
 ## 他社サービスとの比較
 
 AI が表や文書を作る機能は各社から出ていますが、「AI チャットの中に作業場所を作るか」「既存のオフィスアプリに AI を入れるか」で大きく 2 つに分かれます。
+
+![AI が表や文書を作るサービスの 2 つの方向。AI チャットの中に作業場所を作るタイプは Claude Sheets / Whiteboards、ChatGPT の Space・Pages・Slides、AWS Quick Docs / Sheets / Slides。既存のオフィスアプリに AI を入れるタイプは Gemini in Google スプレッドシート、Copilot in Excel、Claude for Excel](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/ai-office-landscape.png)
 
 | サービス | 公開時期 | 作業する場所 | 特徴 |
 | --- | --- | --- | --- |
