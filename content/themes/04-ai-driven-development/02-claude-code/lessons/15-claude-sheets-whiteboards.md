@@ -143,7 +143,15 @@ Web 技術体験会の出欠記録から、回ごとの参加人数と欠席率�
 ```
 
 5. Claude が変更したセルが枠で囲まれて表示されることを確認します。試しに Undo カードで取り消し、もう一度頼み直してみましょう。Undo カードは数秒で消えるので、間に合わなかった場合は版履歴から戻せます（戻した版より後の編集は消えるので注意しましょう）。
+
+   ![Claude Sheets の名簿タブ。Claude が追加した D 列「欠席回数」と、欠席 2 回以上の青木さん・上田さんの行が薄い赤で色付けされ、Claude が変更した範囲がオレンジの枠と「Claude」ラベルで示されている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/sheets-claude-edit.png)
+
 6. 名簿の「上田 次郎」の第 3 回を「出席」に自分で書き換え、集計と色付けが自動で更新されることを確認します。
+
+   ![上田さんの第 3 回を「出席」に書き換えた後の名簿タブ。上田さんの欠席回数が 1 になり、色付けは青木さんの行だけになっている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/sheets-after-manual-edit.png)
+
+   ![書き換え後の集計タブ。申込数・出席数・欠席数・欠席率が数式で計算され、第 3 回の欠席率が 25% に変わり、欠席率の推移の折れ線グラフも更新されている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/sheets-summary-chart.png)
+
 7. 最後に .xlsx で書き出し、Excel や Google スプレッドシートで開けることを確認します。
 
 ### 確認ポイント
@@ -172,7 +180,12 @@ Web 技術体験会の出欠記録から、回ごとの参加人数と欠席率�
 困ったこと: ブランチ名のルールがばらばら / テストが遅くて待ち時間が長い / 仕様の質問先が分からない / 環境変数の共有方法が決まっていない
 ```
 
+![ふりかえりボードに意見を書き込んだ状態。「良かったこと」「困ったこと」「次にやること」の 3 つのエリアがあり、良かったことに 2 枚、困ったことに 4 枚の黄色い付箋が並んでいる](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/whiteboard-retro.png)
+
 3. 意見が出そろったら「困ったことをテーマごとにまとめて」と頼み、Claude が内容をグループに分けることを確認します。
+
+   ![グループ分け後のふりかえりボード。「困ったこと」の付箋が「ルールが決まっていない」（ブランチ名・環境変数）、「情報の置き場がない」（仕様の質問先）、「待ち時間が長い」（テスト）の 3 テーマに分かれている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-sheets-whiteboards/whiteboard-grouped.png)
+
 4. 「困ったこと」のエリアをドラッグで囲み、「この中から、次のスプリントで取り組むアクションを 3 つに絞って」と頼みます。
 5. できあがったアクション項目を「次にやること」エリアに置き、担当者を書き込みます。
 6. 最後に「このボードをふりかえりの議事録として Docs にして」と頼み、文書として残します。
