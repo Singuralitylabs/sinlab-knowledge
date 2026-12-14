@@ -1,6 +1,6 @@
 ---
 title: "Claude Design との連携"
-description: "Anthropic Labs の Claude Design でデザイン・プロトタイプを作成し、Claude Code に引き継いで実装するまでのワークフローを解説。スタンドアロン版 claude.ai/design の終了（2026-12-14）と移行にも対応。"
+description: "Anthropic Labs の Claude Design でデザイン・プロトタイプを作成し、Claude Code に引き継いで実装するまでのワークフローを解説。スタンドアロン版 claude.ai/design の終了（2026-12-14）後の扱いにも対応。"
 order: 11
 type: lecture
 category: extension
@@ -14,10 +14,10 @@ status: published
 
 Claude Design は 2026 年 4 月に Anthropic Labs から発表されたビジュアル制作向けの AI プロダクトです。**クリック可能なインタラクティブプロトタイプ**、ワンページャー、モックアップなどを会話ベースで生成でき、完成したデザインを **Claude Code にハンドオフして実装まで一気通貫で進められる** のが特徴です。
 
-当初は [claude.ai/design](https://claude.ai/design) の単体サイト（スタンドアロン版）として提供されていましたが、現在は **Claude の Artifact のテンプレートの 1 つ** として、普段のチャット・Artifacts タブ・Claude Code から使う形が基本になっています。
+当初は claude.ai/design の単体サイト（スタンドアロン版）として提供されていましたが、現在は **Claude の Artifact のテンプレートの 1 つ** として、普段のチャット・Artifacts タブ・Claude Code から使う形が基本になっています。
 
 > [!IMPORTANT]
-> **スタンドアロン版 [claude.ai/design](https://claude.ai/design) は 2026 年 12 月 14 日に終了します。** スタンドアロン版でデザインシステムやプロジェクトを作っている場合は、終了前に Claude へ移行するか、ダウンロードしておいてください（B 節の「スタンドアロン版からの移行」参照）。
+> **スタンドアロン版 claude.ai/design は 2026 年 12 月 14 日に終了しました。** 現在 claude.ai/design を開くと製品紹介ページ（[claude.com/product/design](https://claude.com/product/design)）に転送されます。移行できるのは終了日までで、スタンドアロン版に残ったプロジェクトやチャットは終了後しばらくして削除されます（B 節の「スタンドアロン版の終了」参照）。
 
 > [!NOTE]
 > 最終チェック：**2026 年 12 月**。Claude Design は提供形態の変化が速い製品です。UI・機能名・利用条件は今後も変わる可能性があるため、実際に利用する際は最新の公式ドキュメントも確認してください。なお、プレゼンテーション（スライド）作成は現在 **Claude Slides** という別のテンプレートに分かれています。
@@ -26,7 +26,7 @@ Claude Design は 2026 年 4 月に Anthropic Labs から発表されたビジ�
 
 - Claude Design がカバーする領域と Claude Code との役割分担
 - 利用条件・利用量の数え方と有効化の方法
-- スタンドアロン版 claude.ai/design の終了と Claude への移行
+- スタンドアロン版 claude.ai/design の終了と、その後に残る影響
 - アクセスからオンボーディング・プロジェクト作成（Wireframe / High Fidelity）までの手順
 - 左右 2 ペイン UI（チャット ＋ キャンバス）の基本操作
 - 5 ステップで進めるデザイン制作ワークフロー
@@ -47,7 +47,7 @@ Claude Design は、デザイン経験のないファウンダー・PM・エン�
 | 利用シーン | 実装・リファクタ・デバッグ | アイデア共有・要件すり合わせ・社内資料 |
 | ハンドオフ | Claude Design からバンドルを受け取る | Claude Code へのエクスポートが可能 |
 
-## B. 利用条件とスタンドアロン版からの移行
+## B. 利用条件とスタンドアロン版の終了
 
 ### 利用できるプラン
 
@@ -57,7 +57,8 @@ Team / Enterprise では、組織の設定で有効・無効を切り替えら�
 
 - **Team プラン**：既定でオンです。
 - **Enterprise プラン**：2026 年 10 月 15 日から既定でオンになりました（オーナーが無効にしている場合を除く）。
-- 設定場所は 2 つあり、それぞれ独立しています。Artifact のテンプレートとしての Claude Design は **Organization settings > Artifacts**、スタンドアロン版 [claude.ai/design](https://claude.ai/design) は **Organization settings > Claude Design** です。片方を有効にしても、もう片方は有効になりません。
+- Artifact のテンプレートとしての Claude Design は **Organization settings > Artifacts** で設定します（スタンドアロン版用の **Organization settings > Claude Design** は、これとは独立した設定でした）。
+- **デザインシステム** は Artifacts とは別に有効化が必要で、**Enterprise プランでは既定でオフ** です。組織でデザインシステムを使う場合は、オーナーが有効にしてください。
 
 ### 利用量の数え方
 
@@ -66,25 +67,26 @@ Claude Design の利用量は **チャットや Claude Code と同じ、プラ�
 > [!NOTE]
 > 以前の Claude Design には、他の利用量とは別の週次枠がありました。現在はすべてプラン共通の上限に合算されています。
 
-### スタンドアロン版からの移行
+### スタンドアロン版の終了
 
-スタンドアロン版 [claude.ai/design](https://claude.ai/design) は **2026 年 12 月 14 日に終了** します。残したいプロジェクトは、それまでに Claude へ移すか、ダウンロードしておく必要があります。
+スタンドアロン版 claude.ai/design は **2026 年 12 月 14 日に終了** しました。終了日までは、Claude の **Artifacts** ページの **Move** / **Move your projects**（Team / Enterprise のオーナーは **Move everything**）や、各プロジェクトの案内から Claude へ移行できましたが、**終了後は移行もダウンロードもできません**。
 
-| 対象 | やること |
+| 対象 | 終了後の扱い |
 | --- | --- |
-| プロジェクト（まとめて） | Claude の **Artifacts** ページ（Web）のバナー「Claude Design lives here now」の **Move**、または一覧上の **Move your projects** から、自分のプロジェクト・テンプレート・デザインシステムを選んで移す。Team / Enterprise の Owner と Primary Owner は **Move everything** で組織全体をまとめて移せる |
-| プロジェクト（1 件ずつ） | スタンドアロン版でプロジェクトを開き、表示される案内から移す（**プロジェクトのオーナーのみ**） |
-| デザインシステム | プロジェクトと同じ手順で移る。各デザインシステムのオーナーが移すか、組織のオーナーがまとめて移す |
-| チャット・コメント | Claude へは移らない。スタンドアロン版の読み取り専用のコピーに残り、終了後しばらくして削除される |
+| 移行済みのプロジェクト・デザインシステム | Claude の **Artifact** として、Artifacts ページから引き続き使える |
+| 移行しなかったもの・移せなかったファイル | スタンドアロン版に残ったまま、終了後しばらくして削除される |
+| チャット・コメント | Claude へは移らず、スタンドアロン版とともに削除される |
+| MCP サーバー / `/design-login` / `/design-sync` によるスタンドアロン版の読み書き | 使えなくなる。`/design-sync` はデザインシステムを Claude 側へ公開する用途で引き続き使える（Claude Code 2.1.329 以降、自分のコンピューターで実行） |
 
-移したプロジェクトやデザインシステムは Artifact になり、スタンドアロン版の側は全員にとって読み取り専用になります（元に戻せません）。移せなかったものはスタンドアロン版に残り、結果画面に理由が表示されるので、終了前にダウンロードしておきましょう。
+Claude Code の `/design` で新しいデザインを Artifact として作る使い方は、終了の影響を受けません。
 
 > [!WARNING]
-> **組織の設定によっては、移行の前にオーナーの操作が必要です。**
+> **移行したものを Artifact として扱う際の注意**
 >
-> - **Team / Enterprise**：組織で Artifacts が有効になっている必要があります（Enterprise でカスタムロールを使っている場合は、自分のロールにも必要）。
-> - **ゼロデータ保持（ZDR）の組織**：オーナーが Artifacts を有効にすれば移行できます。ただし ZDR は Artifact には適用されません。Artifacts を無効のままにする場合は、終了前にプロジェクトをダウンロードしてください。
-> - **HIPAA 対応構成の組織**：オーナーが Artifacts と Design を有効にすれば移行できます。移したものは BAA（事業提携契約）の対象外なので、保護対象の医療情報（PHI）は入れないでください。デザインシステムは、Owner または Primary Owner が **Move everything** を実行したときだけ移ります。
+> - **HIPAA 対応構成の組織**：移したものは BAA（事業提携契約）の対象外なので、保護対象の医療情報（PHI）は入れないでください。
+> - **ゼロデータ保持（ZDR）の組織**：ZDR は Artifact には適用されません。
+> - **Artifact の保持期間を設定している組織**：移したプロジェクトやデザインシステムも、保持期間のあいだ誰も開かないと削除されます。
+> - 移したデザインシステムの Artifact を削除すると、リンク・バージョン履歴・コメントも消え、元に戻せません。
 >
 > 詳しくは公式の [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude) を参照してください。
 
@@ -102,10 +104,10 @@ Claude Code へのハンドオフ時は **ハンドオフバンドル** に構�
 - **Artifacts タブ**：Design のテンプレートを選んで始めます。
 - **Claude Code**：アイデアをデザインにするよう頼むか、`/design` コマンドで作成・編集・同期します（I 節参照）。
 - **iOS / Android の Claude アプリ**：会話でデザインを頼み、Artifacts タブで全画面表示・編集できます（共有設定の変更は Web かデスクトップで行います）。
-- **スタンドアロン版 [claude.ai/design](https://claude.ai/design)**：**2026 年 12 月 14 日に終了** します。新しく始める場合は上の入口を使いましょう。
+- （スタンドアロン版 claude.ai/design は **2026 年 12 月 14 日に終了** しました。上のいずれかの入口を使います）
 
 > [!NOTE]
-> 本ページのスクリーンショットは、スタンドアロン版 claude.ai/design で撮影したものです。Claude の Artifact として開いた場合は、画面の配置やボタンの名称が異なることがあります。
+> 本ページのスクリーンショットは、終了前のスタンドアロン版 claude.ai/design で撮影したものです。現在の Claude の Artifact としての画面とは、配置やボタンの名称が異なることがあります。
 
 ![Claude Design のホーム画面（スタンドアロン版）。ステータスバッジ、Recent / Your designs / Examples / Design systems タブ、左に新規プロトタイプ作成パネルが表示されている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-design/FirstPage.png)
 
@@ -229,11 +231,11 @@ Claude Design の UI は **左にチャット、右にキャンバス** の 2 �
 | **チャットで頼む** | 接続済みのアプリ・アップロードしたファイル・Figma ファイル・スライド・ロゴ・フォントから作る。フォントや色、ガイドラインが中心のブランド向け |
 | **Claude Code の `/design-sync`** | React コンポーネントなど、コードとして存在するデザインシステムのトークンとコンポーネントを直接読み込む。プロダクトのデザインシステム向け |
 
-作ったデザインシステムは **Settings > Capabilities** の Design systems の「Manage」から管理します。スタンドアロン版で作ったものは、B 節の手順のほか、Web の **Artifacts** ページでデザインシステムの行の「…」メニューから **Move to Claude** を選んで 1 件ずつ移せます。移したあとは、移したデザインシステムのページにある **Finish setting up** から各セクションを確認・編集します。
+作ったデザインシステムは **Settings > Capabilities** の Design systems の「Manage」から管理します。スタンドアロン版から移したデザインシステムは、そのページにある **Finish setting up** から各セクションを確認・編集できます（元に戻せない操作なので、ナビゲーションや独自のインタラクティブなページは元の形に戻らないことがあります）。
 
-### スタンドアロン版でのセットアップ手順
+### （参考）スタンドアロン版でのセットアップ手順
 
-以下はスタンドアロン版 claude.ai/design での手順です。**スタンドアロン版は 2026 年 12 月 14 日に終了** するため、新しく作る場合は上の「Claude の中で作る」方法を使ってください。
+以下は終了前のスタンドアロン版 claude.ai/design での手順で、参考として残しています。**スタンドアロン版は 2026 年 12 月 14 日に終了** したため、新しく作る場合は上の「Claude の中で作る」方法を使ってください。
 
 ```text
 1. Claude Design を開く
@@ -405,7 +407,7 @@ Claude Design と Claude Code は **双方向に同期** できます。ハン�
 
 - Claude Design は「実装前のビジュアル設計」を担当する Anthropic Labs の新製品（**インタラクティブプロトタイプ**含む）
 - **Free を含む全プラン** で利用でき、入口は **会話・Artifacts タブ・Claude Code の `/design`・モバイルアプリ** など複数。UI は **左チャット + 右キャンバス**
-- スタンドアロン版 **claude.ai/design は 2026-12-14 に終了**。デザインシステムとプロジェクトは終了前に Claude へ移行する
+- スタンドアロン版 **claude.ai/design は 2026-12-14 に終了**。移行済みのものは Artifact として使え、移行しなかったものは削除される
 - 利用量は **チャット・Claude Code と共通のプラン上限** に合算（専用枠はなし。usage credits で継続可能）
 - 推奨ワークフローは **作成 → コンテキスト → 要件 → レビュー → 反復** の 5 ステップ
 - プロンプトは **目標・レイアウト・コンテンツ・対象ユーザー** を含めて段階的に複雑さを足す
