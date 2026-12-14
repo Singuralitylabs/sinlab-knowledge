@@ -17,7 +17,7 @@ Claude Design は 2026 年 4 月に Anthropic Labs から発表されたビジ�
 当初は claude.ai/design の単体サイト（スタンドアロン版）として提供されていましたが、現在は **Claude の Artifact のテンプレートの 1 つ** として、普段のチャット・Artifacts タブ・Claude Code から使う形が基本になっています。
 
 > [!IMPORTANT]
-> **スタンドアロン版 claude.ai/design は 2026 年 12 月 14 日に終了しました。** 現在 claude.ai/design を開くと製品紹介ページ（[claude.com/product/design](https://claude.com/product/design)）に転送されます。移行できるのは終了日までで、スタンドアロン版に残ったプロジェクトやチャットは終了後しばらくして削除されます（B 節の「スタンドアロン版の終了」参照）。
+> **スタンドアロン版 claude.ai/design は 2026 年 12 月 14 日に終了しました。** 移行できたのは終了日までで、スタンドアロン版に残ったプロジェクトやチャットは終了後しばらくして削除されます（B 節の「スタンドアロン版の終了」参照）。
 
 > [!NOTE]
 > 最終チェック：**2026 年 12 月**。Claude Design は提供形態の変化が速い製品です。UI・機能名・利用条件は今後も変わる可能性があるため、実際に利用する際は最新の公式ドキュメントも確認してください。なお、プレゼンテーション（スライド）作成は現在 **Claude Slides** という別のテンプレートに分かれています。
@@ -58,7 +58,7 @@ Team / Enterprise では、組織の設定で有効・無効を切り替えら�
 - **Team プラン**：既定でオンです。
 - **Enterprise プラン**：2026 年 10 月 15 日から既定でオンになりました（オーナーが無効にしている場合を除く）。
 - Artifact のテンプレートとしての Claude Design は **Organization settings > Artifacts** で設定します（スタンドアロン版用の **Organization settings > Claude Design** は、これとは独立した設定でした）。
-- **デザインシステム** は Artifacts とは別に有効化が必要で、**Enterprise プランでは既定でオフ** です。組織でデザインシステムを使う場合は、オーナーが有効にしてください。
+- **デザインシステム** は、**Organization settings > Artifacts** の Templates にある **Design systems** を別途オンにする必要があり、**Enterprise プランでは既定でオフ** です。組織でデザインシステムを使う場合は、オーナーが有効にしてください。
 
 ### 利用量の数え方
 
@@ -75,7 +75,7 @@ Claude Design の利用量は **チャットや Claude Code と同じ、プラ�
 | --- | --- |
 | 移行済みのプロジェクト・デザインシステム | Claude の **Artifact** として、Artifacts ページから引き続き使える |
 | 移行しなかったもの・移せなかったファイル | スタンドアロン版に残ったまま、終了後しばらくして削除される |
-| チャット・コメント | Claude へは移らず、スタンドアロン版とともに削除される |
+| チャット・コメント | Claude へは移らず、スタンドアロン版に残ったまま、終了後しばらくして削除される |
 | MCP サーバー / `/design-login` / `/design-sync` によるスタンドアロン版の読み書き | 使えなくなる。`/design-sync` はデザインシステムを Claude 側へ公開する用途で引き続き使える（Claude Code 2.1.329 以降、自分のコンピューターで実行） |
 
 Claude Code の `/design` で新しいデザインを Artifact として作る使い方は、終了の影響を受けません。
@@ -85,7 +85,7 @@ Claude Code の `/design` で新しいデザインを Artifact として作る�
 >
 > - **HIPAA 対応構成の組織**：移したものは BAA（事業提携契約）の対象外なので、保護対象の医療情報（PHI）は入れないでください。
 > - **ゼロデータ保持（ZDR）の組織**：ZDR は Artifact には適用されません。
-> - **Artifact の保持期間を設定している組織**：移したプロジェクトやデザインシステムも、保持期間のあいだ誰も開かないと削除されます。
+> - **Artifact の保持期間を設定している組織**：移したプロジェクトやデザインシステムも、保持期間のあいだ誰も開かないと削除されることがあります。
 > - 移したデザインシステムの Artifact を削除すると、リンク・バージョン履歴・コメントも消え、元に戻せません。
 >
 > 詳しくは公式の [Move from standalone Claude Design to Claude](https://support.claude.com/en/articles/17440474-move-from-standalone-claude-design-to-claude) を参照してください。
@@ -117,7 +117,7 @@ Claude Code へのハンドオフ時は **ハンドオフバンドル** に構�
 
 ### プロジェクト作成時の忠実度（Wireframe / High Fidelity）
 
-スタンドアロン版でプロトタイプのプロジェクトを作成するときは、プロジェクト名・デザインシステムのほかに **忠実度（fidelity）** を Wireframe / High Fidelity から選びます。生成されるデザインの作り込み度が変わります。
+終了前のスタンドアロン版では、プロトタイプのプロジェクトを作成するときに、プロジェクト名・デザインシステムのほかに **忠実度（fidelity）** を Wireframe / High Fidelity から選び、生成されるデザインの作り込み度を変えられました。
 
 ![新規プロトタイプ作成ダイアログ。Project name 入力欄、Design system の選択、Wireframe と High fidelity の 2 択（Wireframe が選択中）、Create ボタンが並ぶ](/content-assets/04-ai-driven-development/02-claude-code/images/claude-design/CreateNewPrototype.png)
 
@@ -231,7 +231,7 @@ Claude Design の UI は **左にチャット、右にキャンバス** の 2 �
 | **チャットで頼む** | 接続済みのアプリ・アップロードしたファイル・Figma ファイル・スライド・ロゴ・フォントから作る。フォントや色、ガイドラインが中心のブランド向け |
 | **Claude Code の `/design-sync`** | React コンポーネントなど、コードとして存在するデザインシステムのトークンとコンポーネントを直接読み込む。プロダクトのデザインシステム向け |
 
-作ったデザインシステムは **Settings > Capabilities** の Design systems の「Manage」から管理します。スタンドアロン版から移したデザインシステムは、そのページにある **Finish setting up** から各セクションを確認・編集できます（元に戻せない操作なので、ナビゲーションや独自のインタラクティブなページは元の形に戻らないことがあります）。
+作ったデザインシステムは **Settings > Capabilities** の Design systems の「Manage」から管理します。スタンドアロン版から移したデザインシステムは、そのページにある **Finish setting up** から各セクションを確認・編集できます（この操作は元に戻せず、独自のナビゲーションやインタラクティブなページは元の形に戻らないことがあります）。
 
 ### （参考）スタンドアロン版でのセットアップ手順
 
@@ -272,14 +272,14 @@ Claude Design の UI は **左にチャット、右にキャンバス** の 2 �
 
 抽出されたシステムには **カラーパレット・タイポグラフィ・コンポーネント・レイアウトパターン** が含まれ、以降のプロジェクトで自動的に使われます。
 
-### デザインシステムの一覧と公開
+### （参考）スタンドアロン版でのデザインシステムの一覧と公開
 
-スタンドアロン版では、作成したデザインシステムを「Design systems」タブで一覧管理します。各システムには **Published トグル** があり、オンにすると組織内の全プロジェクトに適用されます。`Make default` で既定システムも指定できます。
+終了前のスタンドアロン版では、作成したデザインシステムを「Design systems」タブで一覧管理していました。各システムには **Published トグル** があり、オンにすると組織内の全プロジェクトに適用されました。`Make default` で既定システムも指定できました。
 
 ![Design systems タブの一覧画面。複数のデザインシステムが並び、それぞれに Published トグルと Make default ボタンが表示されている](/content-assets/04-ai-driven-development/02-claude-code/images/claude-design/DesignSystems.png)
 
 > [!TIP]
-> いきなり全社展開する前に、必ず **テストプロジェクトで 1 つ作って検証** してから Published をオンにしましょう。意図しない色やフォントが拾われていることがあります。上の画面のように 1 組織で **複数のデザインシステム**（ブランドやサブチームごと）を持つこともできます。
+> いきなり全社展開する前に、必ず **テストプロジェクトで 1 つ作って検証** してから組織の既定にしましょう。意図しない色やフォントが拾われていることがあります。上の画面のように 1 組織で **複数のデザインシステム**（ブランドやサブチームごと）を持つこともできます。
 
 ## H. デザインを反復改善する
 
@@ -326,7 +326,7 @@ Claude Design の UI は **左にチャット、右にキャンバス** の 2 �
 
 ## I. 共有・エクスポートと Claude Code へのハンドオフ
 
-Claude の Artifact として開いた場合は、右上の **Export** ボタンからエクスポート・ハンドオフを選び、共有は別の **Share** ボタンから行います（下のスクリーンショットのスタンドアロン版では、これらが **[Share]** メニューにまとまっています）。用途に応じて以下を選びます。
+Claude の Artifact として開いた場合は、右上の **Export** ボタンからエクスポート・ハンドオフを選び、共有は別の **Share** ボタンから行います（下のスクリーンショットの、終了前のスタンドアロン版では、これらが **[Share]** メニューにまとまっていました）。用途に応じて以下を選びます。
 
 ![Share メニューの展開状態。アクセス権（Teammates can comment）と Copy link、Duplicate project、Download project as .zip、Export as PDF / PPTX / standalone HTML、Send to Canva、Handoff to Claude Code の項目が並ぶ](/content-assets/04-ai-driven-development/02-claude-code/images/claude-design/ShareMenu.png)
 
@@ -343,7 +343,7 @@ Claude の Artifact として開いた場合は、右上の **Export** ボタン
 > [!NOTE]
 > Canva に加えて、**Adobe・Base44・Gamma・HubSpot・Lovable・Miro・Netlify・Replit・v0・Vercel・Wix** などの外部サービスへ直接送れます。連携先は今後変わる可能性があります。
 
-実装への引き継ぎは、Export メニュー（スタンドアロン版では [Share] メニュー）の **「Handoff to Claude Code…」** を選ぶと、続けて次の経路を選べます。
+実装への引き継ぎは、Export メニュー（終了前のスタンドアロン版では [Share] メニュー）の **「Handoff to Claude Code…」** を選ぶと、続けて次の経路を選べます。
 
 | 経路 | 向いている場面 |
 | --- | --- |
@@ -359,7 +359,7 @@ Claude の Artifact として開いた場合は、右上の **Export** ボタン
 上記のいずれかを選ぶと、デザインを再現するために必要な情報がまとまった **ハンドオフバンドル** が生成されます。
 
 ```text
-[Claude Design] Export（スタンドアロン版では Share）→ Claude Code（いずれかの経路）
+[Claude Design] Export（旧スタンドアロン版では Share）→ Claude Code（いずれかの経路）
        │
        ├─ ハンドオフバンドル（構造・コンポーネント・
        │   デザイントークン・実装指示）
