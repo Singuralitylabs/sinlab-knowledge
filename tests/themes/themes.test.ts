@@ -3,6 +3,7 @@ import {
   collectAllLessonPaths,
   collectAllModulePaths,
   collectLessonsByTag,
+  collectPublicLessonPaths,
   collectPublicLessons,
   collectPublicPaths,
   lessonHref,
@@ -107,6 +108,13 @@ describe("public lessons", () => {
 
   test("a public lecture does not make its details public", () => {
     expect(collectPublicPaths(themes)).not.toContain("/themes/01-theme/01-module/pl/md");
+  });
+
+  test("collectPublicLessonPaths (proxy manifest) lists only public lessons", () => {
+    expect(collectPublicLessonPaths(themes)).toEqual([
+      "/themes/01-theme/01-module/pl",
+      "/themes/01-theme/01-module/pl/pd",
+    ]);
   });
 
   test("collectPublicPaths with no public lessons keeps only listing pages", () => {

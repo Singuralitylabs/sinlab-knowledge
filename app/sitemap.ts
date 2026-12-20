@@ -4,8 +4,8 @@ import { collectPublicPaths, getThemes } from "@/lib/themes";
 
 /**
  * Only pages anonymous visitors can actually read: the top pages, the listing
- * pages and lessons flagged `access: "public"`. It shares `collectPublicPaths`
- * with the proxy manifest so the two can never disagree.
+ * pages and lessons flagged `access: "public"`. Built from the same
+ * `collectPublicLessons` as the proxy manifest.
  */
 export default function sitemap(): MetadataRoute.Sitemap {
   const site = getSite();

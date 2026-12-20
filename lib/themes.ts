@@ -144,10 +144,19 @@ export function isPublicLesson(lesson: Lesson): boolean {
 }
 
 /**
- * Pure core of the public-path manifest read by `proxy.ts`: the listing pages
- * (`/themes`, every theme, every module) plus each lecture or detail that is
+ * Pure core of the manifest read by `proxy.ts`: every lecture or detail that is
  * explicitly `access: "public"`. A detail is listed only on its own flag, never
- * because its parent lecture is public. Sorted so the generated file is stable.
+ * because its parent lecture is public. Listing pages are public by structure
+ * (see `lib/auth/route-protection.ts`) and are not listed. Sorted for a stable
+ * generated file.
+ */
+export function collectPublicLessonPaths(themes: Theme[]): string[] {
+  return collectPublicLessons(themes).map(lessonHref).sort();
+}
+
+/**
+ * Every page under `/themes` an anonymous visitor can read: the listing pages
+ * plus the public lessons. Used for the sitemap.
  */
 export function collectPublicPaths(themes: Theme[]): string[] {
   const paths = new Set<string>(["/themes"]);
@@ -155,14 +164,9 @@ export function collectPublicPaths(themes: Theme[]): string[] {
     paths.add(`/themes/${theme.slug}`);
     for (const mod of theme.modules) {
       paths.add(`/themes/${theme.slug}/${mod.slug}`);
-      for (const lesson of mod.lessons) {
-        if (isPublicLesson(lesson)) paths.add(lessonHref(lesson));
-        for (const detail of lesson.details) {
-          if (isPublicLesson(detail)) paths.add(lessonHref(detail));
-        }
-      }
     }
   }
+  for (const p of collectPublicLessonPaths(themes)) paths.add(p);
   return [...paths].sort();
 }
 
