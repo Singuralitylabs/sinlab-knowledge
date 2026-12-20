@@ -85,7 +85,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
  * redirects anonymous visitors to /login.
  */
 function lessonMetadata(lesson: Lesson): Metadata {
-  const { title, description } = lesson.frontmatter;
+  const { title } = lesson.frontmatter;
+  // Public lessons are what search results and share previews show, so never emit them without a description.
+  const description = lesson.frontmatter.description ?? getSite().description;
   if (!isPublicLesson(lesson)) {
     return { title, description, robots: { index: false, follow: false } };
   }

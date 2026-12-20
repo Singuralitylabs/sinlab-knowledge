@@ -55,6 +55,14 @@ describe("resolveServerAuth", () => {
     expect(result).toEqual({ user: null, status: null, readFailed: true });
   });
 
+  test("a missing session is a plain signed-out result, not a failed read", async () => {
+    const missing = Object.assign(new Error("Auth session missing!"), {
+      name: "AuthSessionMissingError",
+    });
+    const result = await resolveServerAuth(makeStub({ authError: missing }));
+    expect(result).toEqual({ user: null, status: null });
+  });
+
   test("returns nulls when there is no authenticated user", async () => {
     const result = await resolveServerAuth(makeStub({ user: null }));
     expect(result).toEqual({ user: null, status: null });

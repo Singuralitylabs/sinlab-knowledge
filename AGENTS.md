@@ -72,7 +72,7 @@ Chain: `remark-parse → remark-gfm → remark-directive → remarkDetailDirecti
 
 ### Routing and auth
 
-- Public: `/`, `/about`, `/robots.txt`, `/sitemap.xml`, the auth pages in the `app/(auth)/` route group (`/login`, `/pending`, `/rejected`, `/callback`), the listing pages `/themes`, `/themes/<theme>`, `/themes/<theme>/<module>`, and lessons whose frontmatter says `access: "public"`; a new unauthenticated page is added deliberately, not by default. Lesson catch-all: `app/themes/[themeSlug]/[...slug]/page.tsx`.
+- Public: `/`, `/about`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, the auth pages in the `app/(auth)/` route group (`/login`, `/pending`, `/rejected`, `/callback`), the listing pages `/themes`, `/themes/<theme>`, `/themes/<theme>/<module>`, and lessons whose frontmatter says `access: "public"`; a new unauthenticated page is added deliberately, not by default. Lesson catch-all: `app/themes/[themeSlug]/[...slug]/page.tsx`.
 - **Lesson access is per page and fail-closed.** `access` defaults to `"members"`, is never inherited (a public lecture does not open its details; module/theme have no flag), and `status: "draft"` + `access: "public"` is a schema error.
 - **Members-only lessons are protected by two layers; both are required:**
   1. `proxy.ts`: optimistic `supabase.auth.getUser()` check; redirects unauthenticated users to `/login?returnTo=<path>`. Matcher: `/themes/:path*`. Listing paths (`/themes` plus at most two segments) skip it by structure; lesson paths skip it only when listed in `lib/content/public-paths.generated.ts` (exact match, generated from `content/` by `bun run gen:public-paths`, verified by `lint` and CI); any other lesson path is protected.
