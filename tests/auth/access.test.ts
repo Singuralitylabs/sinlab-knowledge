@@ -29,15 +29,19 @@ describe("decideLessonAccess", () => {
 
 describe("postLoginDestination", () => {
   test("active members return to where they started", () => {
-    expect(postLoginDestination("active", "/themes/t/m/l")).toBe("/themes/t/m/l");
+    expect(postLoginDestination({ user, status: "active" }, "/themes/t/m/l")).toBe("/themes/t/m/l");
   });
 
-  test("pending and rejected users see their status first", () => {
-    expect(postLoginDestination("pending", "/themes")).toBe("/pending");
-    expect(postLoginDestination("rejected", "/themes")).toBe("/rejected");
+  test("non-active users whose status was read see it first", () => {
+    expect(postLoginDestination({ user, status: "pending" }, "/themes")).toBe("/pending");
+    // No users row / unknown status string.
+    expect(postLoginDestination({ user, status: null }, "/themes")).toBe("/pending");
+    expect(postLoginDestination({ user, status: "rejected" }, "/themes")).toBe("/rejected");
   });
 
-  test("an unknown status falls through to returnTo; lesson pages re-check it", () => {
-    expect(postLoginDestination(null, "/themes")).toBe("/themes");
+  test("a failed status read falls through to returnTo; lesson pages re-check it", () => {
+    expect(postLoginDestination({ user, status: null, readFailed: true }, "/themes")).toBe(
+      "/themes",
+    );
   });
 });

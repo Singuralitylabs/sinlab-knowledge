@@ -52,7 +52,7 @@ describe("toUserStatus", () => {
 describe("resolveServerAuth", () => {
   test("returns nulls on auth error", async () => {
     const result = await resolveServerAuth(makeStub({ authError: new Error("boom") }));
-    expect(result).toEqual({ user: null, status: null });
+    expect(result).toEqual({ user: null, status: null, readFailed: true });
   });
 
   test("returns nulls when there is no authenticated user", async () => {
@@ -66,12 +66,14 @@ describe("resolveServerAuth", () => {
     );
     expect(result.user?.id).toBe("u1");
     expect(result.status).toBeNull();
+    expect(result.readFailed).toBe(true);
   });
 
   test("returns the user with null status when no row is found", async () => {
     const result = await resolveServerAuth(makeStub({ user: { id: "u1" }, userRow: null }));
     expect(result.user?.id).toBe("u1");
     expect(result.status).toBeNull();
+    expect(result.readFailed).toBeUndefined();
   });
 
   test("returns the mapped status for an active user", async () => {

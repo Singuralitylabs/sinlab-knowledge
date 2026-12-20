@@ -40,6 +40,6 @@ export async function GET(request: NextRequest) {
 
   // /themes and public lessons no longer run the member check, so a pending or
   // rejected user would otherwise land there looking fully signed in.
-  const { status } = await resolveServerAuth(supabase);
-  return NextResponse.redirect(`${origin}${postLoginDestination(status, safeReturnTo)}`);
+  const auth = await resolveServerAuth(supabase);
+  return NextResponse.redirect(`${origin}${postLoginDestination(auth, safeReturnTo)}`);
 }

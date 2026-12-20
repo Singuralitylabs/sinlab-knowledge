@@ -68,6 +68,12 @@
   },
   "overrides": [
     {
+      "includes": ["lib/content/public-paths.generated.ts"],
+      "formatter": {
+        "enabled": false
+      }
+    },
+    {
       "includes": ["**/globals.css"],
       "linter": {
         "enabled": false

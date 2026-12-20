@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import type { LessonAccess } from "@/lib/content/schema";
-import { getServerAuth, type ServerAuthResult, type UserStatus } from "./server-auth";
+import { getServerAuth, type ServerAuthResult } from "./server-auth";
 
 export type AccessDecision = "allow" | "login" | "pending" | "rejected";
 
@@ -22,17 +22,17 @@ export function decideLessonAccess(
 }
 
 /**
- * Where the OAuth callback sends a freshly signed-in user. A known `pending` or
- * `rejected` status is shown right away; `active` and an unknown status (null,
- * which also covers a failed status read right after the code exchange) go on
- * to `returnTo`. That keeps a transient read failure from stranding an active
- * member on /pending, and is safe because every members-only page re-runs the
- * strict check via `requireLessonAccess`.
+ * Where the OAuth callback sends a freshly signed-in user. Listing pages and
+ * public lessons no longer run the member check, so non-members are told their
+ * status here: `rejected` → /rejected; any other non-active result that was read
+ * successfully (pending, no `users` row, unknown status) → /pending. Only when
+ * the read itself failed do we fall through to `returnTo`, so a transient error
+ * cannot strand an active member on /pending; members-only pages re-check anyway.
  */
-export function postLoginDestination(status: UserStatus | null, returnTo: string): string {
-  if (status === "rejected") return "/rejected";
-  if (status === "pending") return "/pending";
-  return returnTo;
+export function postLoginDestination(auth: ServerAuthResult, returnTo: string): string {
+  if (auth.status === "rejected") return "/rejected";
+  if (auth.status === "active" || auth.readFailed) return returnTo;
+  return "/pending";
 }
 
 /**

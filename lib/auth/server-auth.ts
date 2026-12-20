@@ -15,6 +15,12 @@ export function toUserStatus(value: unknown): UserStatus | null {
 export interface ServerAuthResult {
   user: User | null;
   status: UserStatus | null;
+  /**
+   * True when Supabase errored, so `status: null` means "unknown" rather than
+   * "no membership row". Lets the OAuth callback avoid stranding an active
+   * member on /pending after a transient failure.
+   */
+  readFailed?: boolean;
 }
 
 type ServerSupabaseClient = Awaited<ReturnType<typeof createServerSupabaseClient>>;
@@ -31,7 +37,10 @@ export async function resolveServerAuth(supabase: ServerSupabaseClient): Promise
     error: authError,
   } = await supabase.auth.getUser();
 
-  if (authError || !user) {
+  if (authError) {
+    return { user: null, status: null, readFailed: true };
+  }
+  if (!user) {
     return { user: null, status: null };
   }
 
@@ -42,7 +51,10 @@ export async function resolveServerAuth(supabase: ServerSupabaseClient): Promise
     .eq("is_deleted", false)
     .maybeSingle();
 
-  if (userError || !userRow) {
+  if (userError) {
+    return { user, status: null, readFailed: true };
+  }
+  if (!userRow) {
     return { user, status: null };
   }
 
