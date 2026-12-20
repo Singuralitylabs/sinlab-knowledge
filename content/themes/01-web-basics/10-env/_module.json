@@ -1,0 +1,8 @@
+{
+  "slug": "10-env",
+  "title": "環境変数と.envファイル",
+  "description": "環境変数の概念と.envファイルの書き方、APIキーの安全な管理方法、Gitへのコミット禁止ルールとVercelでの設定方法を1カテゴリで体系的に学習",
+  "icon": "Settings",
+  "order": 10,
+  "categories": []
+}
