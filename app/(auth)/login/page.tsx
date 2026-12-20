@@ -20,7 +20,7 @@ export default async function LoginPage({ searchParams }: Props) {
         <div className="text-center">
           <h1 className="text-3xl font-bold tracking-tight text-gray-900">Sinlab Knowledge</h1>
           <p className="mt-3 text-base text-gray-700">
-            本サイトのレッスンはシンギュラリティ・ラボの会員のみ閲覧できます。
+            一部の公開記事を除き、本サイトのレッスンはシンギュラリティ・ラボの会員のみ閲覧できます。
           </p>
         </div>
 

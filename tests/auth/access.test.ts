@@ -1,5 +1,5 @@
 import { describe, expect, test } from "bun:test";
-import { decideLessonAccess } from "@/lib/auth/access";
+import { decideLessonAccess, postLoginDestination } from "@/lib/auth/access";
 import type { ServerAuthResult } from "@/lib/auth/server-auth";
 
 const user = { id: "u1" } as unknown as NonNullable<ServerAuthResult["user"]>;
@@ -24,5 +24,20 @@ describe("decideLessonAccess", () => {
     expect(decideLessonAccess("members", { user, status: "pending" })).toBe("pending");
     expect(decideLessonAccess("members", { user, status: null })).toBe("pending");
     expect(decideLessonAccess("members", { user, status: "rejected" })).toBe("rejected");
+  });
+});
+
+describe("postLoginDestination", () => {
+  test("active members return to where they started", () => {
+    expect(postLoginDestination("active", "/themes/t/m/l")).toBe("/themes/t/m/l");
+  });
+
+  test("pending and rejected users see their status first", () => {
+    expect(postLoginDestination("pending", "/themes")).toBe("/pending");
+    expect(postLoginDestination("rejected", "/themes")).toBe("/rejected");
+  });
+
+  test("an unknown status falls through to returnTo; lesson pages re-check it", () => {
+    expect(postLoginDestination(null, "/themes")).toBe("/themes");
   });
 });

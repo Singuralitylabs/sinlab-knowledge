@@ -8,7 +8,7 @@ const PROTECTED_PREFIXES = ["/themes"];
  */
 function isListingPath(pathname: string): boolean {
   const segments = pathname.split("/").filter(Boolean);
-  return segments[0] === "themes" && segments.length <= 3 && segments.every((s) => s !== "..");
+  return segments[0] === "themes" && segments.length <= 3;
 }
 
 /**

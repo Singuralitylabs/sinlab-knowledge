@@ -1,6 +1,8 @@
 import { cookies } from "next/headers";
 import { type NextRequest, NextResponse } from "next/server";
+import { postLoginDestination } from "@/lib/auth/access";
 import { RETURN_TO_COOKIE } from "@/lib/auth/constants";
+import { resolveServerAuth } from "@/lib/auth/server-auth";
 import { createServerSupabaseClient } from "@/lib/supabase/server";
 
 function safeDecode(value: string): string | null {
@@ -36,5 +38,8 @@ export async function GET(request: NextRequest) {
     return NextResponse.redirect(`${origin}/login`);
   }
 
-  return NextResponse.redirect(`${origin}${safeReturnTo}`);
+  // /themes and public lessons no longer run the member check, so a pending or
+  // rejected user would otherwise land there looking fully signed in.
+  const { status } = await resolveServerAuth(supabase);
+  return NextResponse.redirect(`${origin}${postLoginDestination(status, safeReturnTo)}`);
 }
