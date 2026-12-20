@@ -3,6 +3,7 @@ title: JavaScriptの全体像 (ブラウザでの実行モデル / 言語の特�
 description: JavaScript の全体像を、ブラウザでの実行モデルと言語の特徴の観点から俯瞰する。
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [javascript]
 estimatedMinutes: 18

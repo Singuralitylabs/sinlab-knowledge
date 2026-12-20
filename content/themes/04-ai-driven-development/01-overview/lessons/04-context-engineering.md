@@ -3,6 +3,7 @@ title: "コンテキストエンジニアリング"
 description: "AIコーディングエージェントの精度を飛躍的に高める「コンテキスト」の管理技術を体系的に学ぶ。"
 order: 4
 type: lecture
+access: public
 difficulty: intermediate
 tags: [ai-coding, context-engineering, claude-code]
 status: published

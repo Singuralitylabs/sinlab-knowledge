@@ -2,6 +2,7 @@
 title: "マークダウン基礎記法"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [markdown, fundamentals, concept]
 estimatedMinutes: 15

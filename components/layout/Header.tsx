@@ -10,9 +10,10 @@ import type { NavItem } from "@/components/layout/types";
 export interface HeaderProps {
   siteTitle: string;
   navigation: NavItem[];
+  joinUrl: string;
 }
 
-export default function Header({ siteTitle, navigation }: HeaderProps) {
+export default function Header({ siteTitle, navigation, joinUrl }: HeaderProps) {
   const pathname = usePathname();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
@@ -60,7 +61,7 @@ export default function Header({ siteTitle, navigation }: HeaderProps) {
               );
             })}
           </ul>
-          <HeaderAuthMenu />
+          <HeaderAuthMenu joinUrl={joinUrl} />
         </div>
 
         {/* Mobile menu button */}
@@ -119,7 +120,7 @@ export default function Header({ siteTitle, navigation }: HeaderProps) {
             })}
           </ul>
           <div className="mt-2 flex justify-end">
-            <HeaderAuthMenu />
+            <HeaderAuthMenu joinUrl={joinUrl} />
           </div>
         </div>
       )}

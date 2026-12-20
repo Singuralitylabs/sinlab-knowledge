@@ -1,16 +1,29 @@
 import Link from "next/link";
-import type { Lesson } from "@/lib/themes";
+import MembersOnlyBadge from "@/components/content/MembersOnlyBadge";
+import { type Lesson, lessonHref } from "@/lib/themes";
 
 export interface LessonNavProps {
   prev: Lesson | null;
   next: Lesson | null;
+  /**
+   * Mark members-only neighbours with a lock. Set on public lessons, where the
+   * reader may be a visitor; on members-only pages every reader is a member.
+   */
+  markMembersOnly?: boolean;
 }
 
-function lessonHref(lesson: Lesson): string {
-  const base = `/themes/${lesson.themeSlug}/${lesson.moduleSlug}`;
-  return lesson.parentSlug
-    ? `${base}/${lesson.parentSlug}/${lesson.slug}`
-    : `${base}/${lesson.slug}`;
+function NavTitle({ lesson, markMembersOnly }: { lesson: Lesson; markMembersOnly: boolean }) {
+  return (
+    <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
+      {lesson.frontmatter.title}
+      {markMembersOnly && lesson.frontmatter.access !== "public" ? (
+        <>
+          {" "}
+          <MembersOnlyBadge />
+        </>
+      ) : null}
+    </span>
+  );
 }
 
 /**
@@ -18,7 +31,7 @@ function lessonHref(lesson: Lesson): string {
  * neighbour is missing the slot is omitted entirely (no empty placeholder
  * pushing the remaining link out of position).
  */
-export default function LessonNav({ prev, next }: LessonNavProps) {
+export default function LessonNav({ prev, next, markMembersOnly = false }: LessonNavProps) {
   if (!prev && !next) return null;
 
   return (
@@ -34,9 +47,7 @@ export default function LessonNav({ prev, next }: LessonNavProps) {
           <span className="text-xs uppercase tracking-wider text-gray-500 group-hover:text-blue-700">
             ← 前のレッスン
           </span>
-          <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-            {prev.frontmatter.title}
-          </span>
+          <NavTitle lesson={prev} markMembersOnly={markMembersOnly} />
         </Link>
       ) : null}
       {next ? (
@@ -49,9 +60,7 @@ export default function LessonNav({ prev, next }: LessonNavProps) {
           <span className="text-xs uppercase tracking-wider text-gray-500 group-hover:text-blue-700">
             次のレッスン →
           </span>
-          <span className="text-sm font-medium text-gray-700 group-hover:text-gray-900">
-            {next.frontmatter.title}
-          </span>
+          <NavTitle lesson={next} markMembersOnly={markMembersOnly} />
         </Link>
       ) : null}
     </nav>

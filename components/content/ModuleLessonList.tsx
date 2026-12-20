@@ -1,5 +1,6 @@
 import Link from "next/link";
 import DraftBadge from "@/components/content/DraftBadge";
+import MembersOnlyBadge from "@/components/content/MembersOnlyBadge";
 import type { ContentIndexModule } from "@/lib/content-index";
 import type { ThemeColorClasses } from "@/lib/theme-color";
 
@@ -44,6 +45,7 @@ function LessonList({
                 <Link href={lesson.href} className="text-sm text-gray-700 hover:underline">
                   {lesson.title}
                 </Link>
+                {lesson.isPublic ? null : <MembersOnlyBadge />}
                 {lesson.isDraft ? <DraftBadge /> : null}
               </span>
             </li>

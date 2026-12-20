@@ -2,6 +2,7 @@
 title: "VS Code のインストールと画面構成"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [vscode, install, ui, fundamentals, concept]
 estimatedMinutes: 22

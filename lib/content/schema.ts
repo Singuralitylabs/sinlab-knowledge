@@ -13,6 +13,14 @@ export type Status = z.infer<typeof statusSchema>;
  * - `cheatsheet`: quick-lookup reference (rarely used standalone)
  * - `reference` (legacy): kept for backwards compat during migration; treat like `detail`
  */
+/**
+ * Who may read a lesson. `members` is the default on purpose: a lesson becomes
+ * public only when its frontmatter says so explicitly (fail-closed), and the
+ * flag is never inherited from a parent lecture, module or theme.
+ */
+export const lessonAccessSchema = z.enum(["public", "members"]);
+export type LessonAccess = z.infer<typeof lessonAccessSchema>;
+
 export const lessonTypeSchema = z.enum(["lecture", "detail", "reference", "cheatsheet"]);
 export type LessonType = z.infer<typeof lessonTypeSchema>;
 
@@ -21,12 +29,18 @@ export const navItemSchema = z.object({
   href: z.string(),
 });
 
+export const membershipSchema = z.object({
+  /** Sign-up page for the community; the only call to action shown to non-members. */
+  joinUrl: z.string().url(),
+});
+
 export const siteSchema = z.object({
   title: z.string(),
   description: z.string(),
   siteUrl: z.string().url(),
   author: z.string(),
   navigation: z.array(navItemSchema),
+  membership: membershipSchema,
   footer: z
     .object({
       links: z.array(navItemSchema).default([]),
@@ -80,19 +94,27 @@ export const authorSchema = z.object({
   url: z.string().url().optional(),
 });
 
-export const lessonFrontmatterSchema = z.object({
-  title: z.string(),
-  description: z.string().optional(),
-  order: z.number(),
-  type: lessonTypeSchema,
-  category: z.string().optional(),
-  difficulty: difficultySchema,
-  tags: z.array(z.string()).default([]),
-  estimatedMinutes: z.number().optional(),
-  status: statusSchema.default("published"),
-  publishedAt: z.string().optional(),
-  updatedAt: z.string().optional(),
-  relatedLessons: z.array(z.string()).default([]),
-  authors: z.array(authorSchema).default([]),
-});
+export const lessonFrontmatterSchema = z
+  .object({
+    title: z.string(),
+    description: z.string().optional(),
+    order: z.number(),
+    type: lessonTypeSchema,
+    category: z.string().optional(),
+    difficulty: difficultySchema,
+    tags: z.array(z.string()).default([]),
+    estimatedMinutes: z.number().optional(),
+    status: statusSchema.default("published"),
+    access: lessonAccessSchema.default("members"),
+    publishedAt: z.string().optional(),
+    updatedAt: z.string().optional(),
+    relatedLessons: z.array(z.string()).default([]),
+    authors: z.array(authorSchema).default([]),
+  })
+  .refine((fm) => !(fm.status === "draft" && fm.access === "public"), {
+    // A draft is hidden only in production, so a public draft would be readable
+    // without login in `bun run dev` previews and leak once its status flips.
+    message: 'status: "draft" cannot be combined with access: "public"',
+    path: ["access"],
+  });
 export type LessonFrontmatter = z.infer<typeof lessonFrontmatterSchema>;

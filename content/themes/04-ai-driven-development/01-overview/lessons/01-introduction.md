@@ -3,6 +3,7 @@ title: "AIコーディング/AI駆動開発とは何か"
 description: "AIコーディングおよびAI駆動開発の定義、従来開発との違い、活用上の注意点までを体系的に整理する。"
 order: 1
 type: lecture
+access: public
 difficulty: intermediate
 tags: [ai-coding]
 status: published

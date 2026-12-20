@@ -19,6 +19,8 @@ describe("parseLessonSource", () => {
     // Optional array/enum fields fall back to their schema defaults.
     expect(frontmatter.tags).toEqual([]);
     expect(frontmatter.status).toBe("published");
+    // Members-only unless a lesson opts in.
+    expect(frontmatter.access).toBe("members");
     expect(frontmatter.relatedLessons).toEqual([]);
     expect(frontmatter.authors).toEqual([]);
     expect(body.trim()).toBe("本文テキスト");
@@ -47,5 +49,21 @@ difficulty: expert
 body
 `;
     expect(() => parseLessonSource(badDifficulty, "bad.md")).toThrow(/Invalid frontmatter/);
+  });
+
+  test("accepts access: public on a published lesson", () => {
+    const source = validSource.replace(
+      "difficulty: beginner",
+      "difficulty: beginner\naccess: public",
+    );
+    expect(parseLessonSource(source, "pub.md").frontmatter.access).toBe("public");
+  });
+
+  test("rejects a draft lesson marked access: public", () => {
+    const source = validSource.replace(
+      "difficulty: beginner",
+      "difficulty: beginner\nstatus: draft\naccess: public",
+    );
+    expect(() => parseLessonSource(source, "draft-pub.md")).toThrow(/access/);
   });
 });

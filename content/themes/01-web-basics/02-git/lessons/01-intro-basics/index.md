@@ -2,6 +2,7 @@
 title: "Git入門 基礎編"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [git, fundamentals, concept]
 estimatedMinutes: 15

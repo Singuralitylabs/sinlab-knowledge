@@ -16,6 +16,8 @@ export interface ContentIndexLesson {
   /** `/themes/<themeSlug>/<moduleSlug>/<lessonSlug>` */
   href: string;
   isDraft: boolean;
+  /** `access: "public"` — readable without login. */
+  isPublic: boolean;
 }
 
 export interface ContentIndexModule {
@@ -48,6 +50,7 @@ function projectLesson(lesson: Lesson): ContentIndexLesson {
     title: lesson.frontmatter.title,
     href: `/themes/${lesson.themeSlug}/${lesson.moduleSlug}/${lesson.slug}`,
     isDraft: lesson.frontmatter.status === "draft",
+    isPublic: lesson.frontmatter.access === "public",
   };
 }
 

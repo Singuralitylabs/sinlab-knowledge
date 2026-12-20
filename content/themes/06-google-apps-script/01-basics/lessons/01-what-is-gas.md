@@ -3,6 +3,7 @@ title: "GASとは何か（できることと制約）"
 description: "Google Apps Script の概要、Workspace Core Service 化、無料枠、そして 6 分実行制限・同期 API・V8 ランタイムといった AI 開発で必ず把握すべき制約を解説。"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [gas, google-apps-script]
 status: published

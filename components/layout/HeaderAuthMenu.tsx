@@ -1,24 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { track } from "@vercel/analytics";
+import { useState } from "react";
+import { useAuthState } from "@/lib/auth/use-auth-state";
+import { buildJoinUrl } from "@/lib/join-url";
 import { createClientSupabaseClient } from "@/lib/supabase/client";
 
-export default function HeaderAuthMenu() {
-  const [state, setState] = useState<"loading" | "signedIn" | "signedOut">("loading");
-  const [isSigningOut, setIsSigningOut] = useState(false);
+export interface HeaderAuthMenuProps {
+  /** Community sign-up page; shown as a button to signed-out visitors. */
+  joinUrl: string;
+}
 
-  useEffect(() => {
-    const supabase = createClientSupabaseClient();
-    supabase.auth.getUser().then(({ data: { user } }) => {
-      setState(user ? "signedIn" : "signedOut");
-    });
-    const {
-      data: { subscription },
-    } = supabase.auth.onAuthStateChange((_event, session) => {
-      setState(session?.user ? "signedIn" : "signedOut");
-    });
-    return () => subscription.unsubscribe();
-  }, []);
+export default function HeaderAuthMenu({ joinUrl }: HeaderAuthMenuProps) {
+  const state = useAuthState();
+  const [isSigningOut, setIsSigningOut] = useState(false);
 
   if (state === "loading") {
     return <div className="h-8 w-20 animate-pulse rounded-md bg-gray-100" aria-hidden="true" />;
@@ -26,12 +21,23 @@ export default function HeaderAuthMenu() {
 
   if (state === "signedOut") {
     return (
-      <a
-        href="/login"
-        className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-gray-700"
-      >
-        ログイン
-      </a>
+      <div className="flex items-center gap-2">
+        <a
+          href={buildJoinUrl(joinUrl, "header")}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => track("join_cta_click", { placement: "header" })}
+          className="rounded-md bg-blue-600 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-blue-700"
+        >
+          シンラボに参加
+        </a>
+        <a
+          href="/login"
+          className="rounded-md bg-gray-900 px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-gray-700"
+        >
+          ログイン
+        </a>
+      </div>
     );
   }
 

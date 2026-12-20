@@ -3,6 +3,9 @@ import {
   collectAllLessonPaths,
   collectAllModulePaths,
   collectLessonsByTag,
+  collectPublicLessons,
+  collectPublicPaths,
+  lessonHref,
   resolveAdjacentLessons,
 } from "@/lib/themes";
 import { makeLesson, makeModule, makeTheme } from "../helpers/fixtures";
@@ -77,5 +80,50 @@ describe("collectLessonsByTag", () => {
 
     const result = collectLessonsByTag([theme], "git");
     expect(result.map((l) => l.slug)).toEqual(["tagged", "lecture", "tagged-detail"]);
+  });
+});
+
+describe("public lessons", () => {
+  const pubDetail = makeLesson("pd", { parentSlug: "pl", frontmatter: { access: "public" } });
+  const memberDetail = makeLesson("md", { parentSlug: "pl" });
+  const publicLecture = makeLesson("pl", {
+    details: [memberDetail, pubDetail],
+    frontmatter: { access: "public" },
+  });
+  const membersLecture = makeLesson("ml");
+  const themes = [
+    makeTheme("01-theme", [makeModule("01-module", [publicLecture, membersLecture])]),
+  ];
+
+  test("collectPublicPaths lists listing pages and explicitly public lessons only", () => {
+    expect(collectPublicPaths(themes)).toEqual([
+      "/themes",
+      "/themes/01-theme",
+      "/themes/01-theme/01-module",
+      "/themes/01-theme/01-module/pl",
+      "/themes/01-theme/01-module/pl/pd",
+    ]);
+  });
+
+  test("a public lecture does not make its details public", () => {
+    expect(collectPublicPaths(themes)).not.toContain("/themes/01-theme/01-module/pl/md");
+  });
+
+  test("collectPublicPaths with no public lessons keeps only listing pages", () => {
+    const closed = [makeTheme("01-theme", [makeModule("01-module", [makeLesson("x")])])];
+    expect(collectPublicPaths(closed)).toEqual([
+      "/themes",
+      "/themes/01-theme",
+      "/themes/01-theme/01-module",
+    ]);
+  });
+
+  test("collectPublicLessons returns lectures and details flagged public", () => {
+    expect(collectPublicLessons(themes).map((l) => l.slug)).toEqual(["pl", "pd"]);
+  });
+
+  test("lessonHref includes the parent lecture for details", () => {
+    expect(lessonHref(pubDetail)).toBe("/themes/01-theme/01-module/pl/pd");
+    expect(lessonHref(membersLecture)).toBe("/themes/01-theme/01-module/ml");
   });
 });
