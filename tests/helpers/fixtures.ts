@@ -10,6 +10,7 @@ export function makeFrontmatter(overrides: Partial<LessonFrontmatter> = {}): Les
     difficulty: "beginner",
     tags: [],
     status: "published",
+    access: "members",
     relatedLessons: [],
     authors: [],
     ...overrides,

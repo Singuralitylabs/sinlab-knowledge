@@ -53,12 +53,14 @@ describe("buildContentIndex", () => {
         title: "レッスン 1",
         href: "/themes/01-theme/01-module/l1",
         isDraft: false,
+        isPublic: false,
       },
       {
         slug: "l2",
         title: "レッスン 2",
         href: "/themes/01-theme/01-module/l2",
         isDraft: false,
+        isPublic: false,
       },
     ]);
   });
@@ -70,6 +72,7 @@ describe("buildContentIndex", () => {
     expect(Object.keys(entry.modules[0].lessons[0]).sort()).toEqual([
       "href",
       "isDraft",
+      "isPublic",
       "slug",
       "title",
     ]);

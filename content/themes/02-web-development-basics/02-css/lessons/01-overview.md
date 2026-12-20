@@ -3,6 +3,7 @@ title: CSSの全体像 (カスケード / 特定性 / レイアウトモデル)
 description: CSS の全体像を、カスケード・特定性・レイアウトモデルという3つの根幹概念から俯瞰します。
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [css]
 estimatedMinutes: 18

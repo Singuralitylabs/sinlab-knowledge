@@ -3,6 +3,7 @@ title: "Claude Code の基本構造"
 description: "Claude Codeとは何か、.claude ディレクトリ・settings.json・CLAUDE.md の役割と他のAIツールとの違いを解説。"
 order: 1
 type: lecture
+access: public
 category: overview
 difficulty: intermediate
 tags: [claude-code, ai-coding, fundamentals, concept]

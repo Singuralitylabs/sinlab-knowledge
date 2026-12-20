@@ -1,7 +1,9 @@
 ---
 title: "VS Code のインストールと画面構成"
+description: "VS Code のインストール手順と、アクティビティバー・サイドバー・エディタ・パネル・ステータスバーなど画面各部の役割を解説します。"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [vscode, install, ui, fundamentals, concept]
 estimatedMinutes: 22

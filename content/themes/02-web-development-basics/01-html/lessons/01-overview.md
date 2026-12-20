@@ -3,6 +3,7 @@ title: HTMLの全体像 (文書構造 / セマンティクス / アクセシビ�
 description: HTMLの役割と全体像を、文書構造・セマンティクス・アクセシビリティの観点から俯瞰する。
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [html]
 estimatedMinutes: 18

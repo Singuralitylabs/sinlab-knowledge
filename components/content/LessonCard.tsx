@@ -1,6 +1,7 @@
 import Link from "next/link";
+import MembersOnlyBadge from "@/components/content/MembersOnlyBadge";
 import { getThemeColorClasses } from "@/lib/theme-color";
-import type { Lesson } from "@/lib/themes";
+import { type Lesson, lessonHref } from "@/lib/themes";
 
 export interface LessonCardProps {
   lesson: Lesson;
@@ -17,13 +18,9 @@ const TYPE_LABELS: Record<string, string> = {
   cheatsheet: "チートシート",
 };
 
-function lessonHref(lesson: Lesson): string {
-  return `/themes/${lesson.themeSlug}/${lesson.moduleSlug}/${lesson.slug}`;
-}
-
 export default function LessonCard({ lesson, themeColor, categoryLabel }: LessonCardProps) {
   const colors = getThemeColorClasses(themeColor);
-  const { title, description, type, tags, estimatedMinutes } = lesson.frontmatter;
+  const { title, description, type, tags, estimatedMinutes, access } = lesson.frontmatter;
 
   return (
     <Link
@@ -46,7 +43,10 @@ export default function LessonCard({ lesson, themeColor, categoryLabel }: Lesson
         ) : null}
       </div>
 
-      <h3 className="text-base font-semibold text-gray-900">{title}</h3>
+      <h3 className="flex items-center gap-1.5 text-base font-semibold text-gray-900">
+        {title}
+        {access === "public" ? null : <MembersOnlyBadge />}
+      </h3>
 
       {description ? <p className="line-clamp-2 text-sm text-gray-600">{description}</p> : null}
 

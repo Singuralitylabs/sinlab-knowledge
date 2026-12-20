@@ -49,12 +49,15 @@ difficulty: beginner        # beginner | intermediate | advanced
 tags: [git, fundamentals]   # optional
 estimatedMinutes: 5         # optional
 status: draft               # draft | published | deprecated
+access: members             # optional; members (default) | public
 ---
 ```
 
 - `order` is required. Normally keep it equal to the file name's `NN-` prefix.
 - Keep `type` consistent with placement: top-level file or `index.md` -> `lecture`; under a directory-type lecture -> `detail`. `reference` is a legacy value kept for compatibility; `cheatsheet` is for cheat sheets.
 - Start new content as `status: draft`, switch to `published` on release.
+- `access: public` opens a lesson to non-members (no login). Omit it for members-only. It is never inherited: set it on each detail separately if needed. It cannot be combined with `status: draft`. After changing it, run `bun run gen:public-paths` and commit the regenerated `lib/content/public-paths.generated.ts` (`bun run lint` fails otherwise).
+- Before making a lesson public, check that it has no member names, internal information or screenshots of internal tools; that images and quotations can be shown to the general public; that it embeds no other companies' logos; and that the content is not stale (`bun run check:freshness`).
 
 ## 3. Adding a module
 

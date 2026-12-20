@@ -1,13 +1,17 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { notFound } from "next/navigation";
+import JoinCta from "@/components/content/JoinCta";
 import LessonCard from "@/components/content/LessonCard";
 import Prose from "@/components/content/Prose";
 import DocLayout from "@/components/layout/DocLayout";
 import Breadcrumb from "@/components/nav/Breadcrumb";
 import LessonNav from "@/components/nav/LessonNav";
 import TOC from "@/components/nav/TOC";
+import { requireLessonAccess } from "@/lib/auth/access";
+import type { Lesson } from "@/lib/content/loader";
 import { type DetailRef, renderMarkdown } from "@/lib/content/mdx";
+import { getSite } from "@/lib/site";
 import { getThemeColorClasses, iconFallback } from "@/lib/theme-color";
 import {
   getAdjacentLessonsInModule,
@@ -16,6 +20,8 @@ import {
   getModule,
   getTheme,
   getThemes,
+  isPublicLesson,
+  lessonHref,
 } from "@/lib/themes";
 
 interface PageProps {
@@ -61,22 +67,47 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (slug.length === 2) {
     const lesson = getLesson(themeSlug, slug[0], slug[1]);
     if (!lesson) return {};
-    return {
-      title: lesson.frontmatter.title,
-      description: lesson.frontmatter.description,
-    };
+    return lessonMetadata(lesson);
   }
 
   if (slug.length === 3) {
     const detail = getDetail(themeSlug, slug[0], slug[1], slug[2]);
     if (!detail) return {};
-    return {
-      title: detail.frontmatter.title,
-      description: detail.frontmatter.description,
-    };
+    return lessonMetadata(detail);
   }
 
   return {};
+}
+
+/**
+ * Public lessons are indexable and shareable (canonical + Open Graph);
+ * members-only lessons are `noindex` so crawlers never list a page that
+ * redirects anonymous visitors to /login.
+ */
+function lessonMetadata(lesson: Lesson): Metadata {
+  const { title } = lesson.frontmatter;
+  // Public lessons are what search results and share previews show, so never emit them without a description.
+  const description = lesson.frontmatter.description ?? getSite().description;
+  if (!isPublicLesson(lesson)) {
+    return { title, description, robots: { index: false, follow: false } };
+  }
+  const href = lessonHref(lesson);
+  return {
+    title,
+    description,
+    alternates: { canonical: href },
+    openGraph: {
+      type: "article",
+      title,
+      description,
+      url: href,
+      siteName: getSite().title,
+      locale: "ja_JP",
+      // Setting openGraph here replaces the root segment's object wholesale, so
+      // the site-wide share image (app/opengraph-image.tsx) is re-attached.
+      images: ["/opengraph-image"],
+    },
+  };
 }
 
 export default async function CatchAllPage({ params }: PageProps) {
@@ -192,6 +223,7 @@ async function LessonView({
   const mod = getModule(themeSlug, moduleSlug);
   const lesson = getLesson(themeSlug, moduleSlug, lessonSlug);
   if (!theme || !mod || !lesson) notFound();
+  await requireLessonAccess(lesson.frontmatter.access);
 
   const colors = getThemeColorClasses(theme.meta.color);
   const detailMap = new Map<string, DetailRef>(
@@ -202,6 +234,8 @@ async function LessonView({
         title: detail.frontmatter.title,
         description: detail.frontmatter.description,
         href: `/themes/${theme.slug}/${mod.slug}/${lesson.slug}/${detail.slug}`,
+        // Only a public lecture can have visitors who would hit the login wall.
+        membersOnly: isPublicLesson(lesson) && !isPublicLesson(detail),
       },
     ]),
   );
@@ -245,7 +279,9 @@ async function LessonView({
 
       <Prose html={html} />
 
-      <LessonNav prev={prev} next={next} />
+      {headerMeta.access === "public" ? <JoinCta joinUrl={getSite().membership.joinUrl} /> : null}
+
+      <LessonNav prev={prev} next={next} markMembersOnly={headerMeta.access === "public"} />
     </DocLayout>
   );
 }
@@ -270,6 +306,8 @@ async function DetailView({
   const lecture = getLesson(themeSlug, moduleSlug, lessonSlug);
   const detail = getDetail(themeSlug, moduleSlug, lessonSlug, detailSlug);
   if (!theme || !mod || !lecture || !detail) notFound();
+  // Gate on the detail's own flag: a public lecture does not make its details public.
+  await requireLessonAccess(detail.frontmatter.access);
 
   const { html, toc } = await renderMarkdown(detail.body);
   const { prev, next } = getAdjacentLessonsInModule(detail);
@@ -307,7 +345,9 @@ async function DetailView({
 
       <Prose html={html} />
 
-      <LessonNav prev={prev} next={next} />
+      {headerMeta.access === "public" ? <JoinCta joinUrl={getSite().membership.joinUrl} /> : null}
+
+      <LessonNav prev={prev} next={next} markMembersOnly={headerMeta.access === "public"} />
     </DocLayout>
   );
 }

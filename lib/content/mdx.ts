@@ -31,6 +31,8 @@ export interface DetailRef {
   title: string;
   description?: string;
   href: string;
+  /** Show a "会員限定" note on the card (set when the host page is public but this detail is not). */
+  membersOnly?: boolean;
 }
 
 /**
@@ -144,7 +146,12 @@ function remarkDetailDirective(context: RenderContext) {
           properties: {
             className: "block text-sm font-medium text-gray-900",
           },
-          children: [{ type: "text", value: `${detail.title} →` }],
+          children: [
+            {
+              type: "text",
+              value: detail.membersOnly ? `${detail.title}（会員限定） →` : `${detail.title} →`,
+            },
+          ],
         },
       ];
       if (detail.description) {

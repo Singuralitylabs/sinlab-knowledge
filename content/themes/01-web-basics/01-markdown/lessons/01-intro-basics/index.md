@@ -1,7 +1,9 @@
 ---
 title: "マークダウン基礎記法"
+description: "見出し・リスト・リンク・コードブロックなど、README や技術ドキュメント、生成 AI とのやり取りで使うマークダウンの基本記法を学びます。"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [markdown, fundamentals, concept]
 estimatedMinutes: 15

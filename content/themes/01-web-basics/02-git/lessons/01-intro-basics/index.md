@@ -1,7 +1,9 @@
 ---
 title: "Git入門 基礎編"
+description: "Git のインストールと初期設定から、add・commit・log など最初に覚える基本コマンドまでを、手を動かしながら学びます。"
 order: 1
 type: lecture
+access: public
 difficulty: beginner
 tags: [git, fundamentals, concept]
 estimatedMinutes: 15

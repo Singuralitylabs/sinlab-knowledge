@@ -1,19 +1,14 @@
 import { type NextRequest, NextResponse } from "next/server";
+import { isProtectedPath } from "@/lib/auth/route-protection";
+import { PUBLIC_LESSON_PATHS } from "@/lib/content/public-paths.generated";
 import { createProxySupabaseClient } from "@/lib/supabase/proxy";
 
-// Paths outside these prefixes skip the auth check.
-const protectedPrefixes = ["/themes"];
-
-function isProtected(pathname: string): boolean {
-  return protectedPrefixes.some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  );
-}
+const publicLessonPaths: ReadonlySet<string> = new Set(PUBLIC_LESSON_PATHS);
 
 export async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  if (!isProtected(pathname)) {
+  if (!isProtectedPath(pathname, publicLessonPaths)) {
     return NextResponse.next();
   }
 
@@ -30,7 +25,7 @@ export async function proxy(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // The strict status check lives in app/(protected)/layout.tsx; proxy stays optimistic
+  // The strict status check lives in requireLessonAccess (lib/auth/access.ts); proxy stays optimistic
   // (Next.js 16 recommended pattern).
   return response;
 }

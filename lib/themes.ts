@@ -130,3 +130,62 @@ export function collectLessonsByTag(themes: Theme[], tag: string): Lesson[] {
 export function getLessonsByTag(tag: string): Lesson[] {
   return collectLessonsByTag(getThemes(), tag);
 }
+
+/** URL of a lecture or detail page under `/themes`. */
+export function lessonHref(lesson: Lesson): string {
+  const base = `/themes/${lesson.themeSlug}/${lesson.moduleSlug}`;
+  return lesson.parentSlug
+    ? `${base}/${lesson.parentSlug}/${lesson.slug}`
+    : `${base}/${lesson.slug}`;
+}
+
+export function isPublicLesson(lesson: Lesson): boolean {
+  return lesson.frontmatter.access === "public";
+}
+
+/**
+ * Pure core of the manifest read by `proxy.ts`: every lecture or detail that is
+ * explicitly `access: "public"`. A detail is listed only on its own flag, never
+ * because its parent lecture is public. Listing pages are public by structure
+ * (see `lib/auth/route-protection.ts`) and are not listed. Sorted for a stable
+ * generated file.
+ */
+export function collectPublicLessonPaths(themes: Theme[]): string[] {
+  return collectPublicLessons(themes).map(lessonHref).sort();
+}
+
+/**
+ * Every page under `/themes` an anonymous visitor can read: the listing pages
+ * plus the public lessons. Used for the sitemap.
+ */
+export function collectPublicPaths(themes: Theme[]): string[] {
+  const paths = new Set<string>(["/themes"]);
+  for (const theme of themes) {
+    paths.add(`/themes/${theme.slug}`);
+    for (const mod of theme.modules) {
+      paths.add(`/themes/${theme.slug}/${mod.slug}`);
+    }
+  }
+  for (const p of collectPublicLessonPaths(themes)) paths.add(p);
+  return [...paths].sort();
+}
+
+/** Pure core of {@link getPublicLessons}: public lectures and details in content order. */
+export function collectPublicLessons(themes: Theme[]): Lesson[] {
+  const lessons: Lesson[] = [];
+  for (const theme of themes) {
+    for (const mod of theme.modules) {
+      for (const lesson of mod.lessons) {
+        if (isPublicLesson(lesson)) lessons.push(lesson);
+        for (const detail of lesson.details) {
+          if (isPublicLesson(detail)) lessons.push(detail);
+        }
+      }
+    }
+  }
+  return lessons;
+}
+
+export function getPublicLessons(): Lesson[] {
+  return collectPublicLessons(getThemes());
+}

@@ -22,12 +22,14 @@ This version has breaking changes — APIs, conventions, and file structure may 
 |---|---|
 | `bun run dev` | Dev server at `http://localhost:3000` |
 | `bun run build` | Production build |
-| `bun run lint` | `biome check .` + `bun run check:content` |
+| `bun run lint` | `biome check .` + `bun run check:content` + `bun run check:public-paths` |
 | `bun run typecheck` | `tsc --noEmit` |
 | `bun test` | Unit tests under `tests/` |
 | `bun run check` | `biome check --write .` (auto-fix lint/format) |
 | `bun run format` | `biome format --write .` |
 | `bun run check:content` | Validate every `_site.json` / `_theme.json` / `_module.json` / lesson frontmatter with zod; exits non-zero on failure |
+| `bun run gen:public-paths` | Regenerate `lib/content/public-paths.generated.ts` after changing any lesson's `access` |
+| `bun run check:public-paths` | Fail if that generated file is out of date with `content/` |
 | `bun run check:freshness` | Extract stale-article candidates (zero tokens). Not part of `lint`. Options: see header of `scripts/freshness-scan.ts` |
 | `bun run check:links` | Check external link liveness from the `check:freshness` JSON; never exits non-zero on dead links |
 
@@ -70,10 +72,13 @@ Chain: `remark-parse → remark-gfm → remark-directive → remarkDetailDirecti
 
 ### Routing and auth
 
-- Public: `/`, `/about`, and the auth pages in the `app/(auth)/` route group (`/login`, `/pending`, `/rejected`, `/callback`); a new unauthenticated page is added deliberately, not by default. Lesson catch-all: `app/(protected)/themes/[themeSlug]/[...slug]/page.tsx`.
-- **`/themes/**` is protected by two layers; both are required:**
-  1. `proxy.ts`: optimistic `supabase.auth.getUser()` check; redirects unauthenticated users to `/login?returnTo=<path>`. Matcher: `/themes/:path*`.
-  2. `app/(protected)/layout.tsx`: strict server-side check via `getServerAuth()`; no user → `/login`; only `status === "active"` passes; `"rejected"` → `/rejected`; any other status → `/pending`.
+- Public: `/`, `/about`, `/robots.txt`, `/sitemap.xml`, `/opengraph-image`, the auth pages in the `app/(auth)/` route group (`/login`, `/pending`, `/rejected`, `/callback`), the listing pages `/themes`, `/themes/<theme>`, `/themes/<theme>/<module>`, and lessons whose frontmatter says `access: "public"`; a new unauthenticated page is added deliberately, not by default. Lesson catch-all: `app/themes/[themeSlug]/[...slug]/page.tsx`.
+- **Lesson access is per page and fail-closed.** `access` defaults to `"members"`, is never inherited (a public lecture does not open its details; module/theme have no flag), and `status: "draft"` + `access: "public"` is a schema error.
+- **Members-only lessons are protected by two layers; both are required:**
+  1. `proxy.ts`: optimistic `supabase.auth.getUser()` check; redirects unauthenticated users to `/login?returnTo=<path>`. Matcher: `/themes/:path*`. Listing paths (`/themes` plus at most two segments) skip it by structure; lesson paths skip it only when listed in `lib/content/public-paths.generated.ts` (exact match, generated from `content/` by `bun run gen:public-paths`, verified by `lint` and CI); any other lesson path is protected.
+  2. The lesson/detail page calls `requireLessonAccess(frontmatter.access)` (`lib/auth/access.ts`): `public` returns without reading cookies; otherwise a strict check via `getServerAuth()`; no user → `/login`; only `status === "active"` passes; `"rejected"` → `/rejected`; any other status → `/pending`. Every new page that renders lesson content must call it.
+- `app/(auth)/callback/route.ts` routes a freshly signed-in user with `postLoginDestination` (`lib/auth/access.ts`): `rejected` → `/rejected`; any other non-active status read successfully (pending, no `users` row, unknown) → `/pending`; active, or a failed status read, → `returnTo`. Needed because listing pages and public lessons do not run the member check.
+- Client-side sign-in state (`lib/auth/use-auth-state.ts`) only drives UI hints such as the header join button and the end-of-lesson call to action; it never gates content.
 - `getServerAuth()` (`lib/auth/server-auth.ts`) is `React.cache`d; call it freely. It reads the `users` table (`auth_id`, `status`, `is_deleted`); unknown `status` strings are coerced to `null` (≈ pending).
 - OAuth return URL round-trips through the `sk_auth_return_to` cookie (`lib/auth/constants.ts`), not a `redirectTo` query param, because Supabase's Redirect URL allow-list does not reliably accept query strings. The login button sets it; `app/(auth)/callback/route.ts` reads and deletes it, accepting only values starting with `/` (open-redirect guard).
 - Supabase clients are split by context and all go through `resolveSupabaseEnv()`: `lib/supabase/client.ts` (browser), `server.ts` (Server Components / Route Handlers / Actions; cookie writes from RSC fail silently), `lib/supabase/proxy.ts` (cookie plumbing for the root `proxy.ts`).
